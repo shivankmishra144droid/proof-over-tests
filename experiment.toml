@@ -1,0 +1,13 @@
+# Settings every gate reads. Frozen together with docs/PREREGISTRATION.md.
+seed = 20261227
+suites_per_arm = 5
+mutants = true
+mutants_per_module = 60
+bootstrap_rounds = 10000
+permutation_rounds = 100000
+arm_c = "pending"   # "ready" once byhand/test_splitter.py is written and frozen
+
+[excluded_rules]    # rules the frozen module already breaks, filled in after triage
+splitter = []
+refunds = []
+seats = []

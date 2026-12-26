@@ -1,0 +1,10 @@
+{
+  "weak": [
+    "cap_missing"
+  ],
+  "strong": [
+    "rounding_down",
+    "free_time_not_deducted",
+    "cap_missing"
+  ]
+}

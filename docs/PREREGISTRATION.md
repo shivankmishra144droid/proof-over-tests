@@ -1,0 +1,52 @@
+# Method, fixed before any generated code existed
+
+## Question
+Does asking a coding agent for one property test per numbered rule catch more planted bugs than
+asking it for tests?
+
+## Arms
+- **A (default):** "Write the tests you think this module needs."
+- **B (rule-driven):** "Write exactly one Hypothesis property test for each numbered rule, named
+  `test_rule_NN_...`."
+- Shared text: "Read spec.md and module.py. Write tests in test_module.py. <sentence> Run them.
+  If a test fails because the module breaks the spec, leave that test failing."
+- Module prompt: "Read spec.md. Build it as module.py using only the standard library. Don't write
+  a test file."
+- B's sentence changes two things at once (Hypothesis, and one test per rule). This experiment
+  cannot separate them.
+- One frozen module per spec, five independent suites per arm per module.
+
+## Measures
+- Main: for each planted bug, share of A's suites and of B's suites that caught it; mean of B minus A.
+- 95% bootstrap interval resampling bugs within each module and suites within each arm.
+- Paired sign-flip permutation test on the per-bug differences.
+- Headline: median, lowest and highest suite total per arm (run k on all three modules).
+- Mutants are reported separately and never added to planted bugs.
+
+## Scoring rules
+- Each suite runs three times on the original module and on the reference version.
+  Fails all three on the original and passes on the reference: real bug in the module.
+  Fails on both: the test misreads the spec. Fails sometimes: flaky. All three kinds are removed.
+  Passes the original but fails the reference: kept, and catches resting only on such tests are
+  reported separately.
+- A planted bug counts only if a saved sequence of calls shows it breaking the spec while the
+  original follows it.
+- A mutant counts only if random call sequences can tell it apart from the original.
+
+## Prediction
+Written by the building agent, not by the project owner (whose prediction is not recorded):
+both arms catch most planted bugs, and B is ahead by 0 to 0.15 per bug. The interval will
+probably include zero.
+
+## Departures from the plan, decided before generation
+1. **Sessions.** Generation uses fresh sub-sessions of the building agent, not separate
+   command-line runs, because the command-line sign-in had expired. They are not fully clean:
+   each one can see the owner's saved preference titles, the list of installed skills (one is
+   about test-driven development) and the owner's messages to the builder. Both arms get the
+   same background, so B against A still compares like with like, but A is not a bare default.
+   A later clean command-line run would be a separate replication, not a replacement.
+2. **Planted bugs.** All 30 are written by AI sessions that see only the spec and module.
+   The owner's six have not been planted.
+3. **Arm C** (the owner's hand-written tests) is pending.
+4. **Specs** have not yet been reviewed by the owner.
+5. **No pilot** on the sample module, to fit one night.

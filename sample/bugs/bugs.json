@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rounding_down",
+    "rule": 3,
+    "description": "Counts only full hours",
+    "author": "ai"
+  },
+  {
+    "id": "free_time_not_deducted",
+    "rule": 2,
+    "description": "Charges the free half hour once it is passed",
+    "author": "ai"
+  },
+  {
+    "id": "cap_missing",
+    "rule": 4,
+    "description": "Forgets the daily cap",
+    "author": "ai"
+  }
+]
