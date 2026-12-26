@@ -1,0 +1,86 @@
+[
+  {
+    "file": "bug_01.py",
+    "rule": 9,
+    "category": "boundary",
+    "description": "refund accepts an amount of zero (0 <= instead of 0 <)."
+  },
+  {
+    "file": "bug_02.py",
+    "rule": 9,
+    "category": "boundary",
+    "description": "capture accepts an amount of zero (< 0 instead of <= 0)."
+  },
+  {
+    "file": "bug_03.py",
+    "rule": 1,
+    "category": "boundary",
+    "description": "refund amount is limited by the captured amount, not by what is still refundable."
+  },
+  {
+    "file": "bug_04.py",
+    "rule": 4,
+    "category": "missing-check",
+    "description": "A reused key is compared on payment id only, so a different amount is not rejected."
+  },
+  {
+    "file": "bug_05.py",
+    "rule": 3,
+    "category": "shared-state",
+    "description": "A replay returns the current refundable amount instead of the stored first result."
+  },
+  {
+    "file": "bug_06.py",
+    "rule": 3,
+    "category": "wrong-order",
+    "description": "The amount is checked before the key, so replaying a refund that used up the balance is rejected."
+  },
+  {
+    "file": "bug_07.py",
+    "rule": 8,
+    "category": "wrong-order",
+    "description": "The key is looked up before the payment, so an unknown payment with a used key raises ValueError, not KeyError."
+  },
+  {
+    "file": "bug_08.py",
+    "rule": 7,
+    "category": "wrong-order",
+    "description": "The key is stored before the amount is validated, so a rejected request uses up its key."
+  },
+  {
+    "file": "bug_09.py",
+    "rule": 7,
+    "category": "wrong-order",
+    "description": "The refunded total is increased before the amount is validated, so a rejected refund changes state."
+  },
+  {
+    "file": "bug_10.py",
+    "rule": 4,
+    "category": "shared-state",
+    "description": "Keys are scoped per payment instead of ledger-wide, so a used key is accepted on another payment."
+  },
+  {
+    "file": "bug_11.py",
+    "rule": 10,
+    "category": "shared-state",
+    "description": "status looks at refunds across the whole ledger, so refunding one payment turns others partially_refunded."
+  },
+  {
+    "file": "bug_12.py",
+    "rule": 5,
+    "category": "rounding",
+    "description": "status compares whole rupees, so a payment with under 100 paise left reads as refunded."
+  },
+  {
+    "file": "bug_13.py",
+    "rule": 2,
+    "category": "rounding",
+    "description": "refundable is computed in floating-point rupees and truncated back to paise, which can lose a paisa."
+  },
+  {
+    "file": "bug_14.py",
+    "rule": 8,
+    "category": "missing-check",
+    "description": "refundable defaults to zero for unknown payments instead of raising KeyError."
+  }
+]

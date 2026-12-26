@@ -1,0 +1,998 @@
+[
+  {
+    "differs": true,
+    "id": "splitter-m001",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m001.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m002",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m002.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m003",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m003.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m004",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m004.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m005",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m005.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m006",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m006.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m007",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m007.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m008",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m008.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m009",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m009.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m010",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m010.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m011",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m011.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m012",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m012.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m013",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m013.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m014",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m014.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m015",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m015.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m016",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m016.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m017",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m017.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m018",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m018.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m019",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m019.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m020",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m020.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m021",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m021.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m022",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m022.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m023",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m023.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m024",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m024.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m025",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m025.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m026",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m026.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m027",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m027.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m028",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m028.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m029",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m029.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m030",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m030.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m031",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m031.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m032",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m032.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m033",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m033.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m034",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m034.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m035",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m035.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m036",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m036.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m037",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m037.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m038",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m038.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m039",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m039.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m040",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m040.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m041",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m041.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m042",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m042.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m043",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m043.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m044",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m044.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m045",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m045.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m046",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m046.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m047",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m047.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m048",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m048.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m049",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m049.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m050",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m050.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m051",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m051.py"
+  },
+  {
+    "differs": false,
+    "id": "splitter-m052",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m052.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m053",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m053.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m054",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m054.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m055",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m055.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m056",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m056.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m057",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m057.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m058",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m058.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m059",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m059.py"
+  },
+  {
+    "differs": true,
+    "id": "splitter-m060",
+    "module": "splitter",
+    "path": "results/mutant_sources/splitter/m060.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m001",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m001.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m002",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m002.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m003",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m003.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m004",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m004.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m005",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m005.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m006",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m006.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m007",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m007.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m008",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m008.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m009",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m009.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m010",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m010.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m011",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m011.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m012",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m012.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m013",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m013.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m014",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m014.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m015",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m015.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m016",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m016.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m017",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m017.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m018",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m018.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m019",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m019.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m020",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m020.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m021",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m021.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m022",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m022.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m023",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m023.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m024",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m024.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m025",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m025.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m026",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m026.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m027",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m027.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m028",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m028.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m029",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m029.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m030",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m030.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m031",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m031.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m032",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m032.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m033",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m033.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m034",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m034.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m035",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m035.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m036",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m036.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m037",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m037.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m038",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m038.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m039",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m039.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m040",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m040.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m041",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m041.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m042",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m042.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m043",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m043.py"
+  },
+  {
+    "differs": false,
+    "id": "refunds-m044",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m044.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m045",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m045.py"
+  },
+  {
+    "differs": true,
+    "id": "refunds-m046",
+    "module": "refunds",
+    "path": "results/mutant_sources/refunds/m046.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m001",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m001.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m002",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m002.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m003",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m003.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m004",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m004.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m005",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m005.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m006",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m006.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m007",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m007.py"
+  },
+  {
+    "differs": false,
+    "id": "seats-m008",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m008.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m009",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m009.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m010",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m010.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m011",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m011.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m012",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m012.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m013",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m013.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m014",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m014.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m015",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m015.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m016",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m016.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m017",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m017.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m018",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m018.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m019",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m019.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m020",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m020.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m021",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m021.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m022",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m022.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m023",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m023.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m024",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m024.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m025",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m025.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m026",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m026.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m027",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m027.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m028",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m028.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m029",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m029.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m030",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m030.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m031",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m031.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m032",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m032.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m033",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m033.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m034",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m034.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m035",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m035.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m036",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m036.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m037",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m037.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m038",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m038.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m039",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m039.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m040",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m040.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m041",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m041.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m042",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m042.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m043",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m043.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m044",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m044.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m045",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m045.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m046",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m046.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m047",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m047.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m048",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m048.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m049",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m049.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m050",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m050.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m051",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m051.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m052",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m052.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m053",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m053.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m054",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m054.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m055",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m055.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m056",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m056.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m057",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m057.py"
+  },
+  {
+    "differs": false,
+    "id": "seats-m058",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m058.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m059",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m059.py"
+  },
+  {
+    "differs": true,
+    "id": "seats-m060",
+    "module": "seats",
+    "path": "results/mutant_sources/seats/m060.py"
+  }
+]

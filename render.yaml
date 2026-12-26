@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: proof-over-tests
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn proof.web:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10

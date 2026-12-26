@@ -151,7 +151,8 @@ def isolation_violations(transcript: Path, folder: str) -> list[str]:
             text = " ".join(str(args.get(k, "")) for k in ("file_path", "path", "command"))
             text = text.replace("\\\\", "/").replace("\\", "/").lower()
             text = re.sub(r"/([a-z])/(?=proof-gen|users)", r"\1:/", text)
-            for found in re.findall(r"[a-z]:/[^\s\"';|&)]*", text):
+            # the lookbehind stops "else:\n" in a code string reading as a drive
+            for found in re.findall(r"(?<![a-z])[a-z]:/[^\s\"';|&)]*", text):
                 if not any(found.startswith(a) for a in allowed):
                     violations.append(f"{name}: {found}")
             if re.search(r"(^|[\s\"'/])\.\.(/|\s|$)|~/|/\.[a-z]+/|proofo|\$home", text):

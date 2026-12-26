@@ -1,0 +1,1069 @@
+{
+  "bugs": [
+    {
+      "author": "ai",
+      "category": "rounding",
+      "description": "Leftover slice takes one name too many, so shares can add up to more than the amount.",
+      "id": "splitter-01",
+      "module": "splitter",
+      "rule": 2,
+      "sha256": "f34e71e2389749e8a003f33727f9550e7699b688f1a05be62219433c21aea4ae",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "c",
+              10,
+              [
+                [
+                  "B",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "rounding",
+      "description": "All leftover paise go to the first name instead of one each.",
+      "id": "splitter-02",
+      "module": "splitter",
+      "rule": 3,
+      "sha256": "3a2186ff3f7c26cefe88cb9e7539a6b010133f08d8aff7d0987a400e47f59361",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "b",
+              100,
+              [
+                [
+                  "a",
+                  7
+                ],
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "b",
+                  2
+                ],
+                [
+                  "B",
+                  1
+                ],
+                [
+                  "c",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "rounding",
+      "description": "Leftover paise follow the order of the shares mapping, not name order.",
+      "id": "splitter-03",
+      "module": "splitter",
+      "rule": 4,
+      "sha256": "1e46e0793a7cd227a32d55e73b5af7cfda5164b90dec5d2afedeb5c7389e3ad6",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "c",
+              100000000000000001,
+              [
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  7
+                ],
+                [
+                  "B",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "rounding",
+      "description": "Names are sorted ignoring case, not in Python string order.",
+      "id": "splitter-04",
+      "module": "splitter",
+      "rule": 4,
+      "sha256": "804406e200fb98e79f879b96bfcce816a43a815e19489e1082a993130ab09f03",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "c",
+              100000000000000001,
+              [
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  7
+                ],
+                [
+                  "B",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "shared state",
+      "description": "Leftover paise depend on current balances, so the order of expenses changes the result.",
+      "id": "splitter-05",
+      "module": "splitter",
+      "rule": 7,
+      "sha256": "635f242753c9cb985f839861c45efc84f984f335e9d4c0e8bb4462c1cda7a912",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "d",
+              5,
+              [
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "B",
+                  1
+                ],
+                [
+                  "c",
+                  1
+                ]
+              ]
+            ],
+            [
+              "add",
+              "c",
+              101,
+              [
+                [
+                  "B",
+                  1
+                ],
+                [
+                  "d",
+                  2
+                ],
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong logic",
+      "description": "The payer's own share is never subtracted from their balance.",
+      "id": "splitter-06",
+      "module": "splitter",
+      "rule": 5,
+      "sha256": "92493d41543f7311984295d0e09ccb9f601745042845a7e80496cd1ffa4d0e3c",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "c",
+              100000000000000001,
+              [
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  7
+                ],
+                [
+                  "B",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "boundaries",
+      "description": "An expense of zero is accepted.",
+      "id": "splitter-07",
+      "module": "splitter",
+      "rule": 8,
+      "sha256": "0a56d4fe8db4b5598fbdde13a9f57153b9a8ea951d94b38c7e6551617abe7a41",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "b",
+              0,
+              [
+                [
+                  "B",
+                  1
+                ],
+                [
+                  "d",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "boundaries",
+      "description": "A weight of zero is accepted.",
+      "id": "splitter-08",
+      "module": "splitter",
+      "rule": 8,
+      "sha256": "9e20e05a9f58f6e9c8dbf0c81638455caa3ad1af956255c36cf6d2c317ca2bb1",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "d",
+              100,
+              [
+                [
+                  "d",
+                  0
+                ],
+                [
+                  "B",
+                  1
+                ],
+                [
+                  "a",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "missing check",
+      "description": "Empty shares are not rejected, so the payer is credited with nothing owed by anyone.",
+      "id": "splitter-09",
+      "module": "splitter",
+      "rule": 8,
+      "sha256": "ce3a1ed376082d5a877ddb966cefa8cc8336930aedaa297d49dc77e9be08ecae",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "d",
+              100,
+              []
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong order",
+      "description": "The payer is credited before weights are validated, so a rejected expense leaves balances not summing to zero.",
+      "id": "splitter-10",
+      "module": "splitter",
+      "rule": 1,
+      "sha256": "df4eb39fad8ff2edb3ed3f70a44bf2a01d2988e5f55f6c4c0cd17f709e8d8d7b",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "d",
+              100000000000000001,
+              [
+                [
+                  "c",
+                  -1
+                ],
+                [
+                  "B",
+                  1
+                ],
+                [
+                  "d",
+                  7
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "boundary",
+      "description": "refund accepts an amount of zero (0 <= instead of 0 <).",
+      "id": "refunds-01",
+      "module": "refunds",
+      "rule": 9,
+      "sha256": "6428375d33a04506b5daacc16d0c141a8f5e6810e532c904b57f58780234e48b",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "r",
+              1
+            ],
+            [
+              "refund",
+              "r",
+              0,
+              "k3"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "boundary",
+      "description": "capture accepts an amount of zero (< 0 instead of <= 0).",
+      "id": "refunds-02",
+      "module": "refunds",
+      "rule": 9,
+      "sha256": "6acc510e85afb661a38289df8ae9e06e7e43672519e30aa1b5b2bf1f9803fe10",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "q",
+              0
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "boundary",
+      "description": "refund amount is limited by the captured amount, not by what is still refundable.",
+      "id": "refunds-03",
+      "module": "refunds",
+      "rule": 1,
+      "sha256": "8f1e779203c64ccee582dc67c5bbb2fa3c9f109686fd96d3ce9f14c415184ce6",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              5
+            ],
+            [
+              "refund",
+              "p",
+              2,
+              "k1"
+            ],
+            [
+              "refund",
+              "p",
+              5,
+              "k2"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "missing-check",
+      "description": "A reused key is compared on payment id only, so a different amount is not rejected.",
+      "id": "refunds-04",
+      "module": "refunds",
+      "rule": 4,
+      "sha256": "7b1af4163ee8a9e085d07377cb272c748ccbcd9acf49e494959be5a08c836731",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "r",
+              10
+            ],
+            [
+              "refund",
+              "r",
+              9,
+              "k2"
+            ],
+            [
+              "refund",
+              "r",
+              -1,
+              "k2"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "shared-state",
+      "description": "A replay returns the current refundable amount instead of the stored first result.",
+      "id": "refunds-05",
+      "module": "refunds",
+      "rule": 3,
+      "sha256": "4b8e95b8bd2a432d5b0d5f51cd6fab533e2836021ae6fc3ec7cb42421b80f47a",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "q",
+              2,
+              "k1"
+            ],
+            [
+              "refund",
+              "q",
+              5,
+              "k4"
+            ],
+            [
+              "refund",
+              "q",
+              2,
+              "k1"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong-order",
+      "description": "The amount is checked before the key, so replaying a refund that used up the balance is rejected.",
+      "id": "refunds-06",
+      "module": "refunds",
+      "rule": 3,
+      "sha256": "57d4d96ebec1a9b793c2807d13c86dad87f1f83815cf0288a68d920015e7f592",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "r",
+              10
+            ],
+            [
+              "refund",
+              "r",
+              10,
+              "k2"
+            ],
+            [
+              "refund",
+              "r",
+              10,
+              "k2"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong-order",
+      "description": "The key is looked up before the payment, so an unknown payment with a used key raises ValueError, not KeyError.",
+      "id": "refunds-07",
+      "module": "refunds",
+      "rule": 8,
+      "sha256": "9621597fa8336b86309a6064a53d401977814b73eea0c198c1e754cabaa49943",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "q",
+              2,
+              "k3"
+            ],
+            [
+              "refund",
+              "p",
+              10,
+              "k3"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong-order",
+      "description": "The key is stored before the amount is validated, so a rejected request uses up its key.",
+      "id": "refunds-08",
+      "module": "refunds",
+      "rule": 7,
+      "sha256": "defb25d424aa34ac84c50ae6749535973cd1a4aa91ae48b8452b5a1f639f7eb0",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "r",
+              100
+            ],
+            [
+              "refund",
+              "r",
+              -1,
+              "k3"
+            ],
+            [
+              "refund",
+              "r",
+              10,
+              "k3"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong-order",
+      "description": "The refunded total is increased before the amount is validated, so a rejected refund changes state.",
+      "id": "refunds-09",
+      "module": "refunds",
+      "rule": 7,
+      "sha256": "77865a44a8286b58f623682d2a5f3da13e1bcb2cf6b637dbd2e97429c8641c5f",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "r",
+              1
+            ],
+            [
+              "refund",
+              "r",
+              100,
+              "k4"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "shared-state",
+      "description": "Keys are scoped per payment instead of ledger-wide, so a used key is accepted on another payment.",
+      "id": "refunds-10",
+      "module": "refunds",
+      "rule": 4,
+      "sha256": "313e619ad57744b715d4a4aa6db59d74a30b78bbe319d22706406c2e5deed5c4",
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "q",
+              100
+            ],
+            [
+              "capture",
+              "r",
+              10
+            ],
+            [
+              "refund",
+              "r",
+              2,
+              "k1"
+            ],
+            [
+              "refund",
+              "q",
+              5,
+              "k1"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "missing step",
+      "description": "confirm does not remove the hold, so until it would have expired counts() reports the seat as both held and confirmed.",
+      "id": "seats-01",
+      "module": "seats",
+      "rule": 1,
+      "sha256": "112d63351e483a52f890e1538824187b1c0b0669f09d850d1150beef5ad5b702",
+      "witness": {
+        "calls": {
+          "new": [
+            2,
+            2
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              2
+            ],
+            [
+              "confirm",
+              "u",
+              2
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong order",
+      "description": "hold writes the new hold before refusing, so a refused user takes the seat from its current holder.",
+      "id": "seats-02",
+      "module": "seats",
+      "rule": 2,
+      "sha256": "524f3defd92f016f693ff6149a2a88a5605b15a73b45acf11bf63ba47160f47b",
+      "witness": {
+        "calls": {
+          "new": [
+            2,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              1
+            ],
+            [
+              "hold",
+              "v",
+              1
+            ],
+            [
+              "release",
+              "u",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "boundary",
+      "description": "A hold made at t is still held at t + hold_seconds.",
+      "id": "seats-03",
+      "module": "seats",
+      "rule": 3,
+      "sha256": "398bcd20f667134d295cbfd48d11be8762b1d2235bbfa9c5124978540007d1ce",
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            1
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              2
+            ],
+            [
+              "tick",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "time",
+      "description": "hold ignores expiry when looking up the holder, so an expired seat cannot be taken by another user.",
+      "id": "seats-04",
+      "module": "seats",
+      "rule": 3,
+      "sha256": "2aefed70d859488920e6086cc8ca751a5dbb924a09dbc70f7c85f751ed77acef",
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            2
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              3
+            ],
+            [
+              "tick",
+              3
+            ],
+            [
+              "hold",
+              "v",
+              3
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "wrong order",
+      "description": "confirm marks the seat confirmed before checking the holder, so a refused confirm still confirms the seat.",
+      "id": "seats-05",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "4f43b2d8cbc0f9f4b5b2a352980a1a0cf2c4111b6032252056b1db9dabbecb27",
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "confirm",
+              "v",
+              3
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "time",
+      "description": "confirm ignores expiry, so the previous holder can confirm after the hold has expired.",
+      "id": "seats-06",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "570a77fe41bfa13cffbee729c451d9dfa46d2a530d5a2e8c8e67043257466d8f",
+      "witness": {
+        "calls": {
+          "new": [
+            2,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "v",
+              2
+            ],
+            [
+              "tick",
+              6
+            ],
+            [
+              "confirm",
+              "v",
+              2
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "missing check",
+      "description": "hold does not check for a confirmed seat, so it returns True on one and records a new hold.",
+      "id": "seats-07",
+      "module": "seats",
+      "rule": 5,
+      "sha256": "24108e14e50ef7eae7554a8b143178624e306010a20d119a2bf226cdf1ceb60c",
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            1
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              3
+            ],
+            [
+              "confirm",
+              "u",
+              3
+            ],
+            [
+              "hold",
+              "v",
+              3
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "missing check",
+      "description": "release only checks that the seat is held, not by whom, so any user can free another user's hold.",
+      "id": "seats-08",
+      "module": "seats",
+      "rule": 6,
+      "sha256": "149b791e0097dfdae031a248762761e35a3febe65b2cf644e3ac0fbd1c8959d8",
+      "witness": {
+        "calls": {
+          "new": [
+            2,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              1
+            ],
+            [
+              "release",
+              "v",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "time",
+      "description": "Holding a seat you already hold writes a new expiry, extending the hold.",
+      "id": "seats-09",
+      "module": "seats",
+      "rule": 7,
+      "sha256": "2c8bd9109b321ac5f9f70d27a2992edd294a5b5e942922459131009cb55a81a9",
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              2
+            ],
+            [
+              "tick",
+              4
+            ],
+            [
+              "hold",
+              "u",
+              2
+            ],
+            [
+              "tick",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "author": "ai",
+      "category": "scope",
+      "description": "release frees every seat the user holds, not only the requested one.",
+      "id": "seats-10",
+      "module": "seats",
+      "rule": 8,
+      "sha256": "b7329b8147ccadfe6ebdc82d60934a4308aeaeb009b50aa9c791b91b53b07475",
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "u",
+              2
+            ],
+            [
+              "hold",
+              "u",
+              3
+            ],
+            [
+              "release",
+              "u",
+              3
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    }
+  ],
+  "rejected": []
+}

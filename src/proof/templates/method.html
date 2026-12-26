@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Method{% endblock %}
+{% block body %}
+<h1>Method</h1>
+<p>Written before any generated code existed, including where the run departed from the plan.</p>
+<pre>{{ registered }}</pre>
+<h2>The rules</h2>
+{% for module, list in specs.items() %}
+<h3>{{ module }}</h3>
+<ol>{% for rule in list %}<li>{{ rule }}</li>{% endfor %}</ol>
+{% endfor %}
+<h2>Who wrote what</h2>
+<p>An AI coding agent wrote the harness, this site, the three modules, every test suite and every
+planted bug. The project's owner set the question and approved the plan.</p>
+{% endblock %}

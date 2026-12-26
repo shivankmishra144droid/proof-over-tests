@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Do AI-written tests catch bugs?</h1>
+{% if summary %}
+<p class="lead">{{ headline }}</p>
+<p>A coding agent wrote three small Python modules. Fresh sessions of it then wrote
+{{ summary.suites_per_arm }} test suites per module in each of two ways: asked simply for tests,
+or asked for one property test per written rule. Each suite ran against
+{{ summary.bugs_scored }} bugs planted on purpose.</p>
+
+<h2>Every suite set, as a dot</h2>
+{% set of = summary.bugs_scored %}
+<svg viewBox="0 0 360 130" role="img"
+  aria-label="Bugs caught out of {{ of }}. Default tests: {{ summary.arms.A.totals|join(', ') }}. One test per rule: {{ summary.arms.B.totals|join(', ') }}.">
+  <line class="axis" x1="30" y1="95" x2="340" y2="95"/>
+  {% for tick in range(0, of + 1, 5) %}
+  <line class="axis" x1="{{ 30 + 310 * tick / of }}" y1="95" x2="{{ 30 + 310 * tick / of }}" y2="100"/>
+  <text x="{{ 30 + 310 * tick / of }}" y="115" text-anchor="middle">{{ tick }}</text>
+  {% endfor %}
+  <text x="6" y="34">A</text><text x="6" y="72">B</text>
+  {% for value in summary.arms.A.totals %}
+  <circle class="a" cx="{{ 30 + 310 * value / of }}" cy="{{ 20 + 5 * loop.index0 }}" r="4"/>
+  {% endfor %}
+  {% for value in summary.arms.B.totals %}
+  <rect class="b" x="{{ 26 + 310 * value / of }}" y="{{ 56 + 5 * loop.index0 }}" width="8" height="8"/>
+  {% endfor %}
+</svg>
+<p class="soft">Circles (A): default tests. Squares (B): one test per rule. Across:
+planted bugs caught, out of {{ of }}.</p>
+
+<div class="scroll"><table>
+  <thead><tr><th scope="col">Measure</th><th scope="col">{{ arm_names.A }}</th><th scope="col">{{ arm_names.B }}</th></tr></thead>
+  <tbody>{% for name, a, b in table %}<tr><th scope="row">{{ name }}</th><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p>{{ difference }}</p>
+{% if summary.missed_by_all %}
+<p>Missed by every suite:
+{% for id in summary.missed_by_all %}<a href="/bugs/{{ id }}">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+{% if summary.arm_c %}<p>Hand-written rule tests (one person, one module):
+{{ summary.arm_c.caught }} of {{ summary.arm_c.of }}.</p>
+{% else %}<p class="soft">The hand-written comparison has not been run yet.</p>{% endif %}
+
+<h2>Limits</h2>
+<ul>
+  <li>Three small, clearly specified modules and one model. Nothing here says how this goes on large code.</li>
+  <li>The planted bugs were written by the same model family that wrote the tests.</li>
+  <li>The sessions were fresh but not bare: each could see a few background notes. See <a href="/method">Method</a>.</li>
+  <li>Asking for one test per rule also asks for Hypothesis. The two can't be separated here.</li>
+</ul>
+{% endif %}
+{% endblock %}

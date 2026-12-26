@@ -1,0 +1,86 @@
+[
+  {
+    "file": "bug_01.py",
+    "rule": 1,
+    "category": "missing step",
+    "description": "confirm does not remove the hold, so until it would have expired counts() reports the seat as both held and confirmed."
+  },
+  {
+    "file": "bug_02.py",
+    "rule": 2,
+    "category": "wrong order",
+    "description": "hold writes the new hold before refusing, so a refused user takes the seat from its current holder."
+  },
+  {
+    "file": "bug_03.py",
+    "rule": 3,
+    "category": "boundary",
+    "description": "A hold made at t is still held at t + hold_seconds."
+  },
+  {
+    "file": "bug_04.py",
+    "rule": 3,
+    "category": "time",
+    "description": "hold ignores expiry when looking up the holder, so an expired seat cannot be taken by another user."
+  },
+  {
+    "file": "bug_05.py",
+    "rule": 4,
+    "category": "wrong order",
+    "description": "confirm marks the seat confirmed before checking the holder, so a refused confirm still confirms the seat."
+  },
+  {
+    "file": "bug_06.py",
+    "rule": 4,
+    "category": "time",
+    "description": "confirm ignores expiry, so the previous holder can confirm after the hold has expired."
+  },
+  {
+    "file": "bug_07.py",
+    "rule": 5,
+    "category": "missing check",
+    "description": "hold does not check for a confirmed seat, so it returns True on one and records a new hold."
+  },
+  {
+    "file": "bug_08.py",
+    "rule": 6,
+    "category": "missing check",
+    "description": "release only checks that the seat is held, not by whom, so any user can free another user's hold."
+  },
+  {
+    "file": "bug_09.py",
+    "rule": 7,
+    "category": "time",
+    "description": "Holding a seat you already hold writes a new expiry, extending the hold."
+  },
+  {
+    "file": "bug_10.py",
+    "rule": 8,
+    "category": "scope",
+    "description": "release frees every seat the user holds, not only the requested one."
+  },
+  {
+    "file": "bug_11.py",
+    "rule": 8,
+    "category": "shared state",
+    "description": "Holds are stored on the class, so holding a seat in one Seats instance also holds that number in every other instance."
+  },
+  {
+    "file": "bug_12.py",
+    "rule": 9,
+    "category": "boundary",
+    "description": "Seat number 0 is accepted instead of rejected."
+  },
+  {
+    "file": "bug_13.py",
+    "rule": 9,
+    "category": "missing check",
+    "description": "release does not validate the seat number, so it returns False for an out-of-range seat instead of raising ValueError."
+  },
+  {
+    "file": "bug_14.py",
+    "rule": 10,
+    "category": "time",
+    "description": "counts includes expired holds, so it disagrees with state() after a hold expires."
+  }
+]

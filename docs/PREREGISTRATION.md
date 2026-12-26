@@ -50,3 +50,13 @@ probably include zero.
 3. **Arm C** (the owner's hand-written tests) is pending.
 4. **Specs** have not yet been reviewed by the owner.
 5. **No pilot** on the sample module, to fit one night.
+
+## Changes made during the run (added after generation, before scoring)
+6. **Reviewer advice.** Some sessions could ask a stronger reviewer model. Five test suites that
+   received advice (three rule-driven, two default) were discarded and written again with the
+   reviewer forbidden in the prompt. Sessions whose request was refused kept their output. The
+   three module sessions and two of the three bug writers also received advice; their output was
+   kept, so the modules under test are not the work of the generating model alone.
+7. **Isolation checker.** It first read empty files, and later took a line break inside a code
+   string for a drive letter. Both were fixed and the real transcripts rechecked. No session was
+   found reaching outside its folder.

@@ -1,0 +1,86 @@
+[
+  {
+    "file": "bug_01.py",
+    "rule": 2,
+    "category": "rounding",
+    "description": "Leftover slice takes one name too many, so shares can add up to more than the amount."
+  },
+  {
+    "file": "bug_02.py",
+    "rule": 3,
+    "category": "rounding",
+    "description": "All leftover paise go to the first name instead of one each."
+  },
+  {
+    "file": "bug_03.py",
+    "rule": 4,
+    "category": "rounding",
+    "description": "Leftover paise follow the order of the shares mapping, not name order."
+  },
+  {
+    "file": "bug_04.py",
+    "rule": 4,
+    "category": "rounding",
+    "description": "Names are sorted ignoring case, not in Python string order."
+  },
+  {
+    "file": "bug_05.py",
+    "rule": 7,
+    "category": "shared state",
+    "description": "Leftover paise depend on current balances, so the order of expenses changes the result."
+  },
+  {
+    "file": "bug_06.py",
+    "rule": 5,
+    "category": "wrong logic",
+    "description": "The payer's own share is never subtracted from their balance."
+  },
+  {
+    "file": "bug_07.py",
+    "rule": 8,
+    "category": "boundaries",
+    "description": "An expense of zero is accepted."
+  },
+  {
+    "file": "bug_08.py",
+    "rule": 8,
+    "category": "boundaries",
+    "description": "A weight of zero is accepted."
+  },
+  {
+    "file": "bug_09.py",
+    "rule": 8,
+    "category": "missing check",
+    "description": "Empty shares are not rejected, so the payer is credited with nothing owed by anyone."
+  },
+  {
+    "file": "bug_10.py",
+    "rule": 1,
+    "category": "wrong order",
+    "description": "The payer is credited before weights are validated, so a rejected expense leaves balances not summing to zero."
+  },
+  {
+    "file": "bug_11.py",
+    "rule": 9,
+    "category": "missing check",
+    "description": "Settling with yourself is not rejected."
+  },
+  {
+    "file": "bug_12.py",
+    "rule": 10,
+    "category": "boundaries",
+    "description": "People with a zero balance are treated as debtors, producing payments of zero."
+  },
+  {
+    "file": "bug_13.py",
+    "rule": 10,
+    "category": "wrong logic",
+    "description": "When a debtor and creditor finish together only the debtor advances, so a zero payment follows."
+  },
+  {
+    "file": "bug_14.py",
+    "rule": 12,
+    "category": "shared state",
+    "description": "balances() returns the internal dict, so editing the result changes the ledger."
+  }
+]

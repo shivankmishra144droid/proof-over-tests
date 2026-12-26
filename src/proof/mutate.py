@@ -42,10 +42,12 @@ def create(root: Path, module: str) -> list[str]:
     _write(scratch / "tests/test_smoke.py", smoke)
     _write(scratch / "pyproject.toml", PROJECT)
     env = {**os.environ, "PYTHONUTF8": "1"}
+    # not `python -m mutmut`: on Windows its worker processes then fail to start
+    program = "mutmut.exe" if sys.platform == "win32" else "mutmut"
 
     def mutmut(*args: str) -> str:
         done = subprocess.run(
-            [sys.executable, "-m", "mutmut", *args], cwd=scratch, env=env, check=True,
+            [str(Path(sys.executable).with_name(program)), *args], cwd=scratch, env=env, check=True,
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
         )  # fmt: skip
         return done.stdout

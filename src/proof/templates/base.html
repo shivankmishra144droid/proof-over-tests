@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Proof Over Tests{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a href="/"><strong>Proof Over Tests</strong></a>
+      <a href="/bugs">Planted bugs</a>
+      <a href="/guess">Guess first</a>
+      <a href="/method">Method</a>
+    </nav>
+  </header>
+  <main>
+    {% if not summary %}<p><strong>No results yet.</strong></p>{% endif %}
+    {% block body %}{% endblock %}
+  </main>
+  <footer>
+    <p>Three small modules, one model, one night. Read the limits before quoting a number.</p>
+  </footer>
+</body>
+</html>
