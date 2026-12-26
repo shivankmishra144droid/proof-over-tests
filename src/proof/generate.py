@@ -85,17 +85,17 @@ def job_list(root: Path, kind: str) -> list[dict[str, Any]]:
 
 
 def target_dir(root: Path, job: dict[str, Any]) -> Path:
-    base = root / "generated" / job["module"]
+    base = root / "generated" / str(job["module"])
     if job["kind"] == "suites":
-        return base / job["arm"] / str(job["run"])
+        return base / str(job["arm"]) / str(job["run"])
     return base
 
 
 def prepare(root: Path, kind: str) -> list[dict[str, Any]]:
     """Create one folder per job. Folder names don't reveal the arm."""
     settings = local_config(root)
-    work_root = Path(settings.get("work_root", "C:/proof-gen"))
-    python = settings.get("python", str(work_root / "venv/Scripts/python.exe"))
+    work_root = Path(str(settings.get("work_root", "C:/proof-gen")))
+    python = str(settings.get("python", work_root / "venv/Scripts/python.exe"))
     jobs = read_json(root / ".work/jobs.json", {})
     wanted = job_list(root, kind)
     random.Random(f"{config(root)['seed']}-{kind}").shuffle(wanted)
@@ -130,6 +130,7 @@ def isolation_violations(transcript: Path, folder: str) -> list[str]:
     allowed = [folder, str(Path(folder).parent / "venv")]
     allowed = [a.replace("\\", "/").lower() for a in allowed]
     violations = []
+    calls = 0
     for line in transcript.read_text(encoding="utf-8").splitlines():
         try:
             content = json.loads(line).get("message", {}).get("content")
@@ -141,6 +142,7 @@ def isolation_violations(transcript: Path, folder: str) -> list[str]:
             if not isinstance(block, dict) or block.get("type") != "tool_use":
                 continue
             name, args = block.get("name", ""), block.get("input", {})
+            calls += 1
             if name in ("Skill", "Agent", "WebFetch", "WebSearch"):
                 violations.append(f"{name} used")
                 continue
@@ -154,6 +156,8 @@ def isolation_violations(transcript: Path, folder: str) -> list[str]:
                     violations.append(f"{name}: {found}")
             if re.search(r"(^|[\s\"'/])\.\.(/|\s|$)|~/|/\.[a-z]+/|proofo|\$home", text):
                 violations.append(f"{name}: {text[:160]}")
+    if not calls:
+        violations.append("transcript shows no tool calls, so nothing was checked")
     return violations
 
 

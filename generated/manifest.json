@@ -1,0 +1,35 @@
+{
+  "generated/refunds/module.py": {
+    "arm": null,
+    "date": "2026-12-27",
+    "isolation_checked": true,
+    "kind": "modules",
+    "module": "refunds",
+    "prompt": "Read spec.md. Build it as module.py using only the standard library. Don't write a test file.",
+    "run": null,
+    "session": "fresh sub-session",
+    "sha256": "6a369c037fe713c930e3be3e8632342ed2902540cffdcfeef459d27877e8b0c8"
+  },
+  "generated/seats/module.py": {
+    "arm": null,
+    "date": "2026-12-27",
+    "isolation_checked": true,
+    "kind": "modules",
+    "module": "seats",
+    "prompt": "Read spec.md. Build it as module.py using only the standard library. Don't write a test file.",
+    "run": null,
+    "session": "fresh sub-session",
+    "sha256": "0c29c1d28f35b87f5b7cbb197e5a145642ffd713212b4d7ce9a3b5505431d3bb"
+  },
+  "generated/splitter/module.py": {
+    "arm": null,
+    "date": "2026-12-27",
+    "isolation_checked": true,
+    "kind": "modules",
+    "module": "splitter",
+    "prompt": "Read spec.md. Build it as module.py using only the standard library. Don't write a test file.",
+    "run": null,
+    "session": "fresh sub-session",
+    "sha256": "5a28545a8e3b104c5657cae3e432c2454e23a55b43c416734dc361ec9f37024d"
+  }
+}
