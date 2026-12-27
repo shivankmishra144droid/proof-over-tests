@@ -132,10 +132,13 @@ def _kill_tree(process: subprocess.Popen[bytes]) -> None:
 
 def _call(argv: list[str], folder: str, env: dict[str, str], timeout: float) -> int | None:
     """Exit code, or None if the time limit was hit and the process tree was killed."""
+    flags = 0
+    if sys.platform == "win32":  # an if block, so the type check passes on Linux too
+        flags = subprocess.CREATE_NEW_PROCESS_GROUP
     process = subprocess.Popen(
         argv, cwd=folder, env=env,
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0,
+        creationflags=flags,
         start_new_session=sys.platform != "win32",
     )  # fmt: skip
     try:
