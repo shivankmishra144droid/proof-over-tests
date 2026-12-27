@@ -1,0 +1,46 @@
+{
+  "200": [
+    {
+      "caught": false,
+      "times_reached": 0
+    },
+    {
+      "caught": false,
+      "times_reached": 5
+    },
+    {
+      "caught": false,
+      "times_reached": 80
+    },
+    {
+      "caught": false,
+      "times_reached": 0
+    },
+    {
+      "caught": false,
+      "times_reached": 0
+    }
+  ],
+  "1000": [
+    {
+      "caught": false,
+      "times_reached": 0
+    },
+    {
+      "caught": false,
+      "times_reached": 4
+    },
+    {
+      "caught": false,
+      "times_reached": 965
+    },
+    {
+      "caught": false,
+      "times_reached": 0
+    },
+    {
+      "caught": false,
+      "times_reached": 0
+    }
+  ]
+}

@@ -1,61 +1,121 @@
 {% extends "base.html" %}
+{% from "_squares.html" import squares %}
 {% block body %}
-<h1>Do AI-written tests catch bugs?</h1>
-{% if summary %}
-<p class="lead">{{ headline }}</p>
-<p>A coding agent wrote three small Python modules. Fresh sessions of it then wrote
-{{ summary.suites_per_arm }} test suites per module in each of two ways: asked simply for tests,
-or asked for one property test per written rule. Each suite ran against
-{{ summary.bugs_scored }} bugs planted on purpose.</p>
+<section class="opening">
+  <h1>Can AI-written tests catch bugs?</h1>
+  <p class="lead">Break the code on purpose, then see whether the tests notice.
+  {% if stats %}Each square is one set of AI-written tests facing one planted bug. Green caught it. <a href="#demo">Try one yourself</a>.{% endif %}</p>
+  {% if stats %}
+  <div class="walls">
+    {% for arm, words in [('A', 'Asked simply for tests'), ('B', 'Asked for one test per rule')] %}
+    <figure>
+      {{ squares(walls[arm], words ~ ': caught in ' ~ hits[arm] ~ ' of ' ~ of[arm] ~ ' runs') }}
+      <figcaption>{{ words }} <strong>{{ hits[arm] }} of {{ of[arm] }}</strong></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
 
-<h2>Every suite set, as a dot</h2>
-{% set of = summary.bugs_scored %}
-<svg viewBox="0 0 360 130" role="img"
-  aria-label="Bugs caught out of {{ of }}. Default tests: {{ summary.arms.A.totals|join(', ') }}. One test per rule: {{ summary.arms.B.totals|join(', ') }}.">
-  <line class="axis" x1="30" y1="95" x2="340" y2="95"/>
-  {% for tick in range(0, of + 1, 5) %}
-  <line class="axis" x1="{{ 30 + 310 * tick / of }}" y1="95" x2="{{ 30 + 310 * tick / of }}" y2="100"/>
-  <text x="{{ 30 + 310 * tick / of }}" y="115" text-anchor="middle">{{ tick }}</text>
-  {% endfor %}
-  <text x="6" y="34">A</text><text x="6" y="72">B</text>
-  {% for value in summary.arms.A.totals %}
-  <circle class="a" cx="{{ 30 + 310 * value / of }}" cy="{{ 14 + 9 * loop.index0 }}" r="3.5"/>
-  {% endfor %}
-  {% for value in summary.arms.B.totals %}
-  <rect class="b" x="{{ 27 + 310 * value / of }}" y="{{ 56 + 7.6 * loop.index0 }}" width="6" height="6"/>
-  {% endfor %}
-</svg>
-<p class="soft">Circles (A): default tests. Squares (B): one test per rule. Across:
-planted bugs caught, out of {{ of }}.</p>
-
-<div class="scroll"><table>
-  <thead><tr><th scope="col">Measure</th><th scope="col">{{ arm_names.A }}</th><th scope="col">{{ arm_names.B }}</th></tr></thead>
-  <tbody>{% for name, a, b in table %}<tr><th scope="row">{{ name }}</th><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody>
-</table></div>
-<p>{{ difference }}</p>
-{% if summary.missed_by_all %}
-<p>Missed by every suite:
-{% for id in summary.missed_by_all %}<a href="/bugs/{{ id }}">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% if stats %}
+<dl class="star">
+  <div><dt>Situation</dt><dd>AI now writes code and the tests that check it. When those tests pass, it
+  doesn't show they would catch a mistake.</dd></div>
+  <div><dt>Task</dt><dd>Measure how many bugs AI-written tests catch, and whether asking for one test per
+  rule catches more.</dd></div>
+  <div><dt>Action</dt><dd>Plant {{ summary.bugs_scored }} bugs in three AI-written programs. Build a tool that runs
+  {{ stats.suites }} sets of AI-written tests against them.</dd></div>
+  <div><dt>Result</dt><dd>{{ stats.caught }} of {{ stats.planted }} runs caught the bug. One test per rule didn't help, and
+  <a href="#missed">one bug showed why</a>.</dd></div>
+</dl>
 {% endif %}
-{% if summary.arm_c %}<p>Hand-written rule tests (one person, one module):
-{{ summary.arm_c.caught }} of {{ summary.arm_c.of }}.</p>
-{% else %}<p class="soft">The hand-written comparison has not been run yet.</p>{% endif %}
 
-<h2>Noticed afterwards</h2>
-<p class="soft">Seen only after the results, so these are leads to test, not findings.</p>
-<ul>
-  <li>Some automatic mutants break a requirement the spec states outside its numbered rules. Every
-  one-test-per-rule suite missed them.</li>
-  <li>The planted bug those suites missed, <a href="/bugs/seats-10">seats-10</a>, needs one user to hold two seats.</li>
-  <li>Default tests caught every planted bug, so there was no room to show a gain.</li>
-</ul>
+<section id="demo" data-bug="{{ bug.id }}" data-steps="{{ chosen.steps|join(',') }}">
+  <h2>{{ chosen.title }}</h2>
+  <p class="lead">A live example. AI wrote this refund code, then one change was planted in it.</p>
+  <nav class="picks" aria-label="Choose a planted bug">
+    {% for id, s in scenarios.items() %}<a href="/?bug={{ id }}#demo"{% if id == bug.id %} aria-current="page"{% endif %}>{{ s.pick }}</a>{% endfor %}
+  </nav>
+  <div class="example">
+    <pre class="code" id="code" tabindex="0" aria-label="The refund code and the planted change">{% for kind, line in code %}<span class="{{ kind }}">{{ line }}</span>{% endfor %}</pre>
+    <div>
+      <div id="receipts" class="slips" aria-live="polite">{% include "receipts.html" %}</div>
+      <form id="refund" hidden>
+        <label for="amount">Amount in ₹</label>
+        <input id="amount" type="number" min="1" max="999999" step="1" value="300" inputmode="numeric" required>
+        <button>Refund</button>
+        <button type="button" id="again">Repeat last refund</button>
+        <button type="button" id="clear">Start over</button>
+      </form>
+      <p id="note" class="soft" role="status">Try a refund. Both versions run for real.</p>
+    </div>
+  </div>
+</section>
 
-<h2>Limits</h2>
-<ul>
-  <li>Three small, clearly specified modules and one model. Nothing here says how this goes on large code.</li>
-  <li>The planted bugs were written by the same model family that wrote the tests.</li>
-  <li>The sessions were fresh but not bare: each could see a few background notes. See <a href="/method">Method</a>.</li>
-  <li>Asking for one test per rule also asks for Hypothesis. The two can't be separated here.</li>
-</ul>
+<section id="tests">
+  <h2>Do the AI's tests notice?</h2>
+  <p>The code has ten rules. AI wrote a test for each, without seeing any bug. If one fails on the
+  broken code, the bug is caught.</p>
+  <p><button id="run" class="main" hidden>Run the ten tests</button></p>
+  <noscript><p>Running the tests here needs JavaScript. <a href="/bugs/{{ bug.id }}">See the saved results</a>.</p></noscript>
+  <p id="outcome" class="lead" role="status"></p>
+  <ol class="rules">
+    {% for rule in rules %}<li><span>{{ rule|code }}</span><b></b></li>{% endfor %}
+  </ol>
+  <p class="soft">Each test tries up to {{ tries }} random cases here. The experiment used 200 unless a test set its own number.</p>
+</section>
+
+{% if stats %}
+<section id="missed">
+  <h2>The bug that got past</h2>
+  <div class="past">
+  <div>
+  <p class="lead">You hold two seats and release one. The broken code releases both.</p>
+  <p>All five sets of rule-by-rule tests have a test for this, and all five missed it. Those tests
+  try random cases.{% if follow_up %} In {{ ["none", "one", "two", "three", "four", "all"][follow_up.never] }} of the five, the random cases never once
+  released one seat while holding another, even with five times as many tries.{% endif %}
+  Knowing the rule wasn't enough. The test also has to reach the right situation.</p>
+  <p><a href="/bugs/seats-10">See this bug</a> or <a href="/guess">guess which tests caught the others</a>.</p>
+  </div>
+  <table class="seats">
+    <thead><tr><td></td><th scope="col">Seat 2</th><th scope="col">Seat 3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">You hold both</th><td class="held">Yours</td><td class="held">Yours</td></tr>
+      <tr><th scope="row">Release seat 3</th><td class="held">Yours</td><td>Free</td></tr>
+      <tr><th scope="row">With the bug</th><td class="lost">Free</td><td>Free</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li><strong>Write the rules</strong> for three small programs: refunds, seat booking and bill splitting.</li>
+    <li><strong>AI writes each program.</strong> It is then frozen.</li>
+    <li><strong>AI writes ten sets of tests</strong> for each, in two ways, without seeing any bug.</li>
+    <li><strong>Plant ten bugs</strong> in each, every one shown to break the rules.</li>
+    <li><strong>Run every set</strong> against every bug and score it.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>What made it hard</h2>
+  <dl class="facts">
+    <div><dt>Broken code can crash the machine</dt><dd>Some broken versions filled the memory and stopped a whole
+    run. Now each of the {{ "{:,}".format(stats.runs) }} runs has its own folder, time limit and memory limit.</dd></div>
+    <div><dt>A failing test can itself be wrong</dt><dd>All {{ "{:,}".format(stats.tests) }} tests were first run on the frozen
+    program and on a second, separately written version.</dd></div>
+    <div><dt>Some changes change nothing</dt><dd>Of {{ summary.mutants.chosen }} automatic code changes,
+    {{ summary.mutants.no_difference_found }} never behaved differently in a search, so they don't count as misses.</dd></div>
+    <div><dt>It is easy to fool yourself</dt><dd>The scoring rules were committed before any code was generated.
+    Later changes are <a href="/method">listed</a>, and GitHub re-scores the saved results on every push.</dd></div>
+  </dl>
+  <p>Built with Python, FastAPI, pytest, Hypothesis, mutmut and GitHub Actions.
+  <a href="{{ repo }}">Read the code</a> or <a href="/results">the full results and limits</a>.</p>
+  <p class="soft">An AI coding agent wrote the code, the tests and the bugs. The project's owner set the
+  question and approved the plan.</p>
+</section>
 {% endif %}
+<script src="/static/demo.js" defer></script>
 {% endblock %}

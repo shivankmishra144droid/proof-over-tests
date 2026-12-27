@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block body %}
+<h1>Results in full</h1>
+{% if summary %}
+<p class="lead">{{ headline }}</p>
+<p>A coding agent wrote three small Python modules. Fresh sessions of it then wrote
+{{ summary.suites_per_arm }} test suites per module in each of two ways: asked simply for tests,
+or asked for one property test per written rule. Each suite ran against
+{{ summary.bugs_scored }} bugs planted on purpose.</p>
+
+<div class="scroll"><table>
+  <thead><tr><th scope="col">Measure</th><th scope="col">{{ arm_names.A }}</th><th scope="col">{{ arm_names.B }}</th></tr></thead>
+  <tbody>{% for name, a, b in table %}<tr><th scope="row">{{ name }}</th><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p>{{ difference }}</p>
+{% if summary.missed_by_all %}
+<p>Missed by every suite:
+{% for id in summary.missed_by_all %}<a href="/bugs/{{ id }}">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+{% if summary.arm_c %}<p>Hand-written rule tests (one person, one module):
+{{ summary.arm_c.caught }} of {{ summary.arm_c.of }}.</p>
+{% else %}<p class="soft">The hand-written comparison has not been run yet.</p>{% endif %}
+
+<h2>Noticed afterwards</h2>
+<p class="soft">Seen only after the results, so these are leads to test, not findings.</p>
+<ul>
+  <li>Some automatic mutants break a requirement the spec states outside its numbered rules. Every
+  one-test-per-rule suite missed them.</li>
+  <li>The planted bug those suites missed, <a href="/bugs/seats-10">seats-10</a>, needs one user to
+  release a seat while holding another. Their random cases rarely got there, and five times as many
+  tries didn't catch it.</li>
+  <li>Default tests caught every planted bug, so there was no room to show a gain.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>Three small, clearly specified modules and one model. Nothing here says how this goes on large code.</li>
+  <li>The planted bugs were written by the same model family that wrote the tests.</li>
+  <li>The sessions were fresh but not bare: each could see a few background notes. See <a href="/method">Method</a>.</li>
+  <li>Asking for one test per rule also asks for Hypothesis. The two can't be separated here.</li>
+</ul>
+{% endif %}
+{% endblock %}

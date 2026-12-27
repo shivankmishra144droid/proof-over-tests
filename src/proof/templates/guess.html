@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Guess first{% endblock %}
 {% block body %}
-<h1>Guess first</h1>
+<h1>Which tests caught it?</h1>
 {% if bug %}
 <p>Round {{ n + 1 }} of {{ total }}. This change was planted in <code>{{ bug.module }}</code>. Which way of asking for tests caught it more often?</p>
-<pre>{% for kind, line in diff %}<span class="{{ kind }}">{{ line }}</span>{% endfor %}</pre>
+<pre class="code" tabindex="0">{% for kind, line in diff if kind != "where" %}<span class="{{ kind }}">{{ line }}</span>{% endfor %}</pre>
 {% if answer %}
 <p class="lead" role="status">{% if answer == truth %}Correct.{% else %}Not this time.{% endif %}
 Default tests: {{ bug.arms.A[0] }} of {{ bug.arms.A[1] }}. One test per rule: {{ bug.arms.B[0] }} of {{ bug.arms.B[1] }}.</p>
-<p><a href="/bugs/{{ bug.id }}">See the whole bug</a> · <a href="/guess?n={{ n + 1 }}">Next round</a></p>
+<p><a href="/bugs/{{ bug.id }}">See the whole bug</a> or <a href="/guess?n={{ n + 1 }}">Next round</a></p>
 {% else %}
 <form method="get" action="/guess">
   <input type="hidden" name="n" value="{{ n }}">

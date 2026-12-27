@@ -1,15 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Planted bugs{% endblock %}
+{% from "_squares.html" import squares %}
+{% block title %}All bugs{% endblock %}
 {% block body %}
-<h1>Planted bugs</h1>
-<p>How many suites in each arm caught each bug. A: default tests. B: one test per rule.</p>
-<div class="scroll"><table>
-  <thead><tr><th scope="col">Bug</th><th scope="col">Rule</th><th scope="col">What is wrong</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
-  <tbody>
-  {% for bug in bugs %}
-    <tr><th scope="row"><a href="/bugs/{{ bug.id }}">{{ bug.id }}</a></th><td>{{ bug.rule }}</td><td>{{ bug.description }}</td>
-    <td>{{ bug.arms.A[0] }}/{{ bug.arms.A[1] }}</td><td>{{ bug.arms.B[0] }}/{{ bug.arms.B[1] }}</td></tr>
+<h1>All {{ bugs|length }} planted bugs</h1>
+<p class="lead">Five sets of tests of each kind faced every bug. A square caught it, a cross missed it.</p>
+{% for module, group in bugs|groupby('module') %}
+<h2>{{ {'refunds': 'Refunds', 'seats': 'Seat booking', 'splitter': 'Bill splitting'}[module] }}</h2>
+<ul class="bugs">
+  {% for bug in group %}
+  <li><a href="/bugs/{{ bug.id }}">{{ bug.description[0]|upper }}{{ bug.description[1:] }}</a>
+    {% for arm in ('A', 'B') %}<span>{{ arm_names[arm] }} {{ squares([bug.marks[arm]], bug.arms[arm][0] ~ ' of ' ~ bug.arms[arm][1] ~ ' caught it') }}</span>{% endfor %}
+  </li>
   {% endfor %}
-  </tbody>
-</table></div>
+</ul>
+{% endfor %}
 {% endblock %}

@@ -10,8 +10,9 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup, escape
 
-from proof import generate, report
+from proof import demo, generate, report
 
 HERE = Path(__file__).parent
 ROOT = Path(os.environ.get("PROOF_ROOT", "."))
@@ -20,6 +21,11 @@ app = FastAPI(title="Proof Over Tests")
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
 templates.env.filters["pct"] = report.pct
+templates.env.filters["rupees"] = demo.rupees
+templates.env.filters["code"] = lambda text: Markup(
+    re.sub(r"`([^`]+)`", r"<code>\1</code>", str(escape(text)))
+)
+REPO = "https://github.com/shivankmishra144droid/proof-over-tests"
 
 
 def summary() -> dict[str, Any] | None:
@@ -43,22 +49,43 @@ def bugs() -> list[dict[str, Any]]:
                   sum(r["arm"] == arm for r in mine))
             for arm in ("A", "B", "C")
         }  # fmt: skip
+        bug["marks"] = {
+            arm: [r["caught"] for r in mine if r["arm"] == arm] for arm in ("A", "B")
+        }
         bug["noticed"] = [r for r in mine if r["caught"]]
     found: list[dict[str, Any]] = listed
     return found
 
 
-def diff(bug: dict[str, Any]) -> list[tuple[str, str]]:
+def diff(bug: dict[str, Any], around: int = 3) -> list[tuple[str, str]]:
     original = ROOT / "generated" / bug["module"] / "module.py"
     broken = ROOT / "bugs" / bug["module"] / f"{bug['id']}.py"
     lines = difflib.unified_diff(
         original.read_text(encoding="utf-8").splitlines(),
         broken.read_text(encoding="utf-8").splitlines(),
         lineterm="",
-        n=3,
+        n=around,
     )
     kinds = {"+": "added", "-": "removed", "@": "where"}
     return [(kinds.get(line[:1], "same"), line) for line in list(lines)[2:]]
+
+
+def refund_code(bug: dict[str, Any]) -> list[tuple[str, str]]:
+    """The refund function with the planted change marked, less the class's indent."""
+    whole = [(kind, line[:1] + line[5:]) for kind, line in diff(bug, 99) if kind != "where"]
+    start = next(i for i, (_, line) in enumerate(whole) if line[1:].startswith("def refund("))
+    end = next(i for i, (_, line) in enumerate(whole) if line[1:].startswith("def status("))
+    kept = whole[start:end]
+    return kept[:-1] if not kept[-1][1].strip() else kept
+
+
+def follow_up() -> dict[str, int] | None:
+    """How many rule-by-rule suites never reached the missed bug, even with more tries."""
+    found = generate.read_json(ROOT / "results/more_tries.json", None)
+    if not found or any(run["caught"] for runs in found.values() for run in runs):
+        return None
+    pairs = zip(found["200"], found["1000"], strict=True)
+    return {"never": sum(a["times_reached"] + b["times_reached"] == 0 for a, b in pairs)}
 
 
 def calls(bug: dict[str, Any]) -> list[str]:
@@ -85,7 +112,7 @@ def calls(bug: dict[str, Any]) -> list[str]:
 
 
 def page(request: Request, name: str, **context: Any) -> HTMLResponse:
-    context |= {"summary": summary(), "arm_names": report.ARM_NAMES}
+    context |= {"summary": summary(), "arm_names": report.ARM_NAMES, "repo": REPO}
     return templates.TemplateResponse(request, name, context)
 
 
@@ -94,8 +121,71 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+def wall(arm: str) -> list[list[bool]]:
+    """One row per test suite, one square per planted bug: was it caught?"""
+    rows = [r for r in generate.read_json(ROOT / "results/planted.json", []) if r["arm"] == arm]
+    order = [b["id"] for b in generate.read_json(ROOT / "bugs/manifest.json", {"bugs": []})["bugs"]]
+    caught = {(r["suite"].rsplit("/", 1)[1], r["version"]): r["caught"] for r in rows}
+    runs = sorted({run for run, _ in caught})
+    return [[caught[run, bug] for bug in order if (run, bug) in caught] for run in runs]
+
+
+def stats(data: dict[str, Any], walls: dict[str, list[list[bool]]]) -> dict[str, int]:
+    planted = sum(len(row) for rows in walls.values() for row in rows)
+    suites = len(data["suites"])
+    mutants = data["mutants"]["told_apart"] if data["mutants"] else 0
+    return {
+        "suites": suites,
+        "tests": sum(data["tests_by_triage"].values()),
+        "planted": planted,
+        "caught": sum(sum(row) for rows in walls.values() for row in rows),
+        "mutants": mutants,
+        "runs": planted + mutants * suites // len(generate.MODULES),
+    }
+
+
+def scenario(bug: str) -> dict[str, Any]:
+    if bug not in demo.SCENARIOS:
+        raise HTTPException(404, "No such demo")
+    return demo.SCENARIOS[bug]
+
+
 @app.get("/", response_class=HTMLResponse)
-def home(request: Request) -> HTMLResponse:
+def home(request: Request, bug: str = "refunds-03") -> HTMLResponse:
+    chosen = scenario(bug)
+    data = summary()
+    walls = {arm: wall(arm) for arm in ("A", "B")}
+    planted = next(b for b in bugs() if b["id"] == bug)
+    return page(request, "home.html", bug=planted, chosen=chosen, scenarios=demo.SCENARIOS,
+                shown=demo.receipts(ROOT, bug, chosen["steps"]), paid=demo.PAID,
+                tries=demo.TRIES, code=refund_code(planted), rules=rules("refunds"), walls=walls,
+                hits={a: sum(map(sum, w)) for a, w in walls.items()},
+                of={a: sum(map(len, w)) for a, w in walls.items()}, follow_up=follow_up(),
+                stats=stats(data, walls) if data else None)  # fmt: skip
+
+
+@app.get("/demo/receipts", response_class=HTMLResponse)
+def demo_receipts(request: Request, bug: str, steps: str = "") -> HTMLResponse:
+    scenario(bug)
+    try:
+        shown = demo.receipts(ROOT, bug, demo.parse(steps))
+    except ValueError as error:
+        raise HTTPException(400, "Steps must be amounts in paise, or 'again'") from error
+    context = {"shown": shown, "paid": demo.PAID}
+    return templates.TemplateResponse(request, "receipts.html", context)
+
+
+@app.get("/demo/test")
+def demo_test(bug: str, rule: int) -> dict[str, Any]:
+    """Run one AI-written test against the broken code, now."""
+    scenario(bug)
+    if not 1 <= rule <= len(rules("refunds")):
+        raise HTTPException(404, "No such rule")
+    return {"rule": rule, "passed": demo.passes(ROOT, bug, rule)}
+
+
+@app.get("/results", response_class=HTMLResponse)
+def results(request: Request) -> HTMLResponse:
     data = summary()
     extra: dict[str, Any] = {}
     if data:
@@ -104,7 +194,7 @@ def home(request: Request) -> HTMLResponse:
             "table": report.results_table(data),
             "difference": report.difference(data),
         }
-    return page(request, "home.html", **extra)
+    return page(request, "results.html", **extra)
 
 
 @app.get("/bugs", response_class=HTMLResponse)

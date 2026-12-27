@@ -1,16 +1,19 @@
 {% extends "base.html" %}
+{% from "_squares.html" import squares %}
 {% block title %}{{ bug.id }}{% endblock %}
 {% block body %}
-<h1>{{ bug.id }}: {{ bug.description }}</h1>
-<p><strong>Rule {{ bug.rule }}</strong> (as named by the bug's writer): {{ rule }}</p>
+<p><a href="/bugs">All bugs</a></p>
+<h1 class="small">{{ bug.description[0]|upper }}{{ bug.description[1:] }}</h1>
+<p><strong>It breaks rule {{ bug.rule }}</strong>, according to its writer: {{ rule|code }}</p>
 <h2>The change</h2>
-<pre>{% for kind, line in diff %}<span class="{{ kind }}">{{ line }}</span>{% endfor %}</pre>
-<h2>Calls that show it breaks the spec</h2>
+<pre class="code" tabindex="0">{% for kind, line in diff if kind != 'where' %}<span class="{{ kind }}">{{ line }}</span>{% endfor %}</pre>
+<h2>How to see it go wrong</h2>
 {% if bug.witness.hangs %}<p>The broken version never returns on these calls.</p>{% endif %}
-<pre>{% for line in calls %}<span>{{ line }}</span>{% endfor %}</pre>
+<pre class="code" tabindex="0">{% for line in calls %}<span class="same">{{ line }}</span>{% endfor %}</pre>
 <h2>Who noticed</h2>
-<p>Default tests: {{ bug.arms.A[0] }} of {{ bug.arms.A[1] }} suites. One test per rule: {{ bug.arms.B[0] }} of {{ bug.arms.B[1] }}.</p>
+<div class="who">{% for arm in ('A', 'B') %}<p>{{ arm_names[arm] }} {{ squares([bug.marks[arm]], '') }} {{ bug.arms[arm][0] }} of {{ bug.arms[arm][1] }}</p>{% endfor %}</div>
 {% if bug.noticed %}
-<ul>{% for row in bug.noticed %}<li>{{ row.suite }} ({{ row.how }}){% if row.tests %}: <code>{{ row.tests[0].split('::', 1)[-1] }}</code>{% if row.tests|length > 1 %} and {{ row.tests|length - 1 }} more{% endif %}{% endif %}</li>{% endfor %}</ul>
+<details><summary>Which tests failed</summary>
+<ul>{% for row in bug.noticed %}<li>{{ row.suite }}{% if row.tests %}: <code>{{ row.tests[0].split('::', 1)[-1] }}</code>{% if row.tests|length > 1 %} and {{ row.tests|length - 1 }} more{% endif %}{% else %} ({{ row.how }}){% endif %}</li>{% endfor %}</ul></details>
 {% else %}<p>No suite noticed it.</p>{% endif %}
 {% endblock %}

@@ -66,3 +66,6 @@ probably include zero.
 9. **Counting fix, made after first seeing scores.** A test run that failed without logging which
    test (memory exhausted) was counted as missed. It now counts as a catch, for both arms, and every
    missed or crashed run was repeated.
+10. **Follow-up on the missed bug, after the results.** The five rule-driven `seats` suites were run
+   again on `seats-10` with 1,000 tries per rule instead of 200, counting how often the rule's own
+   test released one seat while the same user held another (`scripts/more_tries.py`). No score uses it.

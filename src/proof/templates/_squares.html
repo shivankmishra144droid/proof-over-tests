@@ -1,0 +1,11 @@
+{# One square per run. A run that missed its bug is a cross, so colour is never the only sign. #}
+{% macro squares(rows, label) %}
+{% set across = rows[0]|length %}
+<svg class="squares" viewBox="0 0 {{ across * 11 - 2 }} {{ rows|length * 11 - 2 }}" role="img" aria-label="{{ label }}">
+  {% for row in rows %}{% set y = loop.index0 * 11 %}{% set r = loop.index0 %}{% for hit in row %}
+  {% set x = loop.index0 * 11 %}
+  {% if hit %}<rect style="--i:{{ loop.index0 * 5 + r }}" x="{{ x }}" y="{{ y }}" width="9" height="9"/>
+  {% else %}<path style="--i:{{ r }}" d="M{{ x + 1.5 }} {{ y + 1.5 }}l6 6m0-6l-6 6"/>{% endif %}
+  {% endfor %}{% endfor %}
+</svg>
+{% endmacro %}

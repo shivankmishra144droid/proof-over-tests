@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plants bugs in AI-written code and checks whether AI-written tests notice. Try one live.">
   <title>{% block title %}Proof Over Tests{% endblock %}</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
+    <a class="name" href="/">Proof Over Tests</a>
     <nav aria-label="Main">
-      <a href="/"><strong>Proof Over Tests</strong></a>
-      <a href="/bugs">Planted bugs</a>
+      <a href="/results">Results</a>
+      <a href="/bugs">All bugs</a>
       <a href="/guess">Guess first</a>
       <a href="/method">Method</a>
+      <a href="{{ repo }}">Code</a>
     </nav>
   </header>
   <main>
@@ -20,7 +23,7 @@
     {% block body %}{% endblock %}
   </main>
   <footer>
-    <p>Three small modules, one model, one night. Read the limits before quoting a number.</p>
+    <p>Three small modules and one AI model. Read <a href="/results">the limits</a> before quoting a number.</p>
   </footer>
 </body>
 </html>

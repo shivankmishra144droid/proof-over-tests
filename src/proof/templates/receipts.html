@@ -1,0 +1,16 @@
+{% macro slip(r, name, broken) %}
+<section class="slip" aria-label="{{ name }}">
+  <h3>{{ name }}</h3>
+  <dl>
+    <div><dt>Customer paid</dt><dd>{{ paid|rupees }}</dd></div>
+    {% for line in r.lines %}
+    <div class="step"><dt>{{ line.what }}</dt><dd{% if broken and line != shown.good.lines[loop.index0] %} class="off"{% endif %}>{{ line.outcome }}</dd></div>
+    {% endfor %}
+    <div class="total"><dt>Given back</dt><dd{% if broken and r.paid_back != shown.good.paid_back %} class="off"{% endif %}>{{ r.paid_back|rupees }}</dd></div>
+    <div><dt>Left to refund</dt><dd{% if broken and r.left != shown.good.left %} class="off"{% endif %}>{{ r.left|rupees }}</dd></div>
+  </dl>
+</section>
+{% endmacro %}
+{{ slip(shown.good, "Original", false) }}
+{{ slip(shown.bad, "With the bug", true) }}
+<p class="verdict{% if shown.wrong %} wrong{% endif %}">{{ shown.verdict }}</p>
