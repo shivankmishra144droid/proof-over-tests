@@ -519,6 +519,527 @@
       }
     },
     {
+      "category": "key reserved before validation",
+      "description": "After a refund of zero or less is rejected, its key stays tied to that payment and is refused on another one.",
+      "hits": {
+        "small": 17,
+        "wide": 0
+      },
+      "id": "hard-refunds-01",
+      "module": "refunds",
+      "rule": 7,
+      "sha256": "6d68fd3354efcbbe3bf8059d226dafa879e0354d94f25a702f646b7c93bcc38f",
+      "source": "refunds/j41/bug_03.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              0,
+              "a"
+            ],
+            [
+              "refund",
+              "q",
+              2,
+              "a"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "wrong entry restored",
+      "description": "Repeating a partial refund of a finished payment after another payment was also finished changes the other payment's balance.",
+      "hits": {
+        "small": 0,
+        "wide": 24
+      },
+      "id": "hard-refunds-02",
+      "module": "refunds",
+      "rule": 10,
+      "sha256": "289d1992975256034f0494576345d40db9c564eef23ead321eece712828f0804",
+      "source": "refunds/j41/bug_04.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              100
+            ],
+            [
+              "refund",
+              "p",
+              4,
+              "a"
+            ],
+            [
+              "refund",
+              "p",
+              6,
+              "b"
+            ],
+            [
+              "refund",
+              "q",
+              100,
+              "c"
+            ],
+            [
+              "refund",
+              "p",
+              4,
+              "a"
+            ],
+            [
+              "refundable",
+              "q"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "eviction on rejection",
+      "description": "After a refund is rejected on one fully refunded payment, another fully refunded id can be captured again.",
+      "hits": {
+        "small": 0,
+        "wide": 42
+      },
+      "id": "hard-refunds-03",
+      "module": "refunds",
+      "rule": 6,
+      "sha256": "7700baf0a9c241fe366f7b6ac3990f5284b6f0eec8171f607395f5b4f50883a2",
+      "source": "refunds/j41/bug_05.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              10,
+              "a"
+            ],
+            [
+              "refund",
+              "q",
+              10,
+              "b"
+            ],
+            [
+              "refund",
+              "q",
+              1,
+              "c"
+            ],
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "refundable",
+              "p"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "compaction loses information",
+      "description": "After two payments are fully refunded, a key of the first can be reused on another payment with the same amount.",
+      "hits": {
+        "small": 0,
+        "wide": 32
+      },
+      "id": "hard-refunds-04",
+      "module": "refunds",
+      "rule": 4,
+      "sha256": "f212574535fdfc3a0cbf1b811952b3c11746e6e3d3ba91b55f314e03a3386c8e",
+      "source": "refunds/j41/bug_06.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              10,
+              "a"
+            ],
+            [
+              "refund",
+              "q",
+              10,
+              "b"
+            ],
+            [
+              "refund",
+              "q",
+              10,
+              "a"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "clean-up on a rejected capture",
+      "description": "A rejected duplicate capture of a fully refunded payment forgets the keys of other finished payments.",
+      "hits": {
+        "small": 0,
+        "wide": 42
+      },
+      "id": "hard-refunds-05",
+      "module": "refunds",
+      "rule": 7,
+      "sha256": "af598ef68bc0e1f7345d059ebcaafde7a721df331bcb4f1bbd765dde88aed18d",
+      "source": "refunds/j41/bug_07.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              10,
+              "a"
+            ],
+            [
+              "refund",
+              "q",
+              4,
+              "b"
+            ],
+            [
+              "refund",
+              "q",
+              6,
+              "c"
+            ],
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "refund",
+              "q",
+              4,
+              "b"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "validation result cached",
+      "description": "A zero or negative refund is accepted when its key was earlier rejected on that payment for too large an amount.",
+      "hits": {
+        "small": 33,
+        "wide": 0
+      },
+      "id": "hard-refunds-06",
+      "module": "refunds",
+      "rule": 9,
+      "sha256": "d19a2a1265c32278280246f6caef20db7c9b8a78d65fbc7d7b93ba04cd830b6b",
+      "source": "refunds/j41/bug_08.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              11,
+              "a"
+            ],
+            [
+              "refund",
+              "p",
+              0,
+              "a"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "rejected request leaves state",
+      "description": "After a refund of zero or less is rejected and its key reused on that payment, the rejected amount is netted into the new refund.",
+      "hits": {
+        "small": 27,
+        "wide": 0
+      },
+      "id": "hard-refunds-07",
+      "module": "refunds",
+      "rule": 2,
+      "sha256": "369298b1e2e3d763b11fcc78202ec80c3ec23f203104a572daa807a14fd6ba5e",
+      "source": "refunds/j41/bug_09.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              -1,
+              "a"
+            ],
+            [
+              "refund",
+              "p",
+              2,
+              "a"
+            ],
+            [
+              "refundable",
+              "p"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "stale limit",
+      "description": "After a key rejected for too large an amount is reused once the payment has shrunk, more than the captured amount can be refunded.",
+      "hits": {
+        "small": 9,
+        "wide": 34
+      },
+      "id": "hard-refunds-08",
+      "module": "refunds",
+      "rule": 1,
+      "sha256": "c422fb11e91689f61a59821c7caa7f23e8375e839abddcf4e3f09fba5a7dafe9",
+      "source": "refunds/j41/bug_10.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              11,
+              "a"
+            ],
+            [
+              "refund",
+              "p",
+              5,
+              "b"
+            ],
+            [
+              "refund",
+              "p",
+              10,
+              "a"
+            ],
+            [
+              "refundable",
+              "p"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "compaction overwrites results",
+      "description": "After a second payment is fully refunded, repeating an earlier partial refund of the previous finished payment returns 0 instead of its first result.",
+      "hits": {
+        "small": 0,
+        "wide": 27
+      },
+      "id": "hard-refunds-09",
+      "module": "refunds",
+      "rule": 3,
+      "sha256": "78576a452190119c11bc1b80b38e4f1f752bcf91a19ee82bb3e9e8a275ef2787",
+      "source": "refunds/j41/bug_13.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              4,
+              "a"
+            ],
+            [
+              "refund",
+              "p",
+              6,
+              "b"
+            ],
+            [
+              "refund",
+              "q",
+              10,
+              "c"
+            ],
+            [
+              "refund",
+              "p",
+              4,
+              "a"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "compaction loses information",
+      "description": "After a second payment is fully refunded, a key of the previous finished payment is accepted again with a different amount.",
+      "hits": {
+        "small": 0,
+        "wide": 27
+      },
+      "id": "hard-refunds-10",
+      "module": "refunds",
+      "rule": 4,
+      "sha256": "429858e8022a24bb5c8135595a58513033e76b9a58d523a0d24507dc46bf90aa",
+      "source": "refunds/j41/bug_14.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "capture",
+              "p",
+              10
+            ],
+            [
+              "capture",
+              "q",
+              10
+            ],
+            [
+              "refund",
+              "p",
+              10,
+              "a"
+            ],
+            [
+              "refund",
+              "q",
+              10,
+              "b"
+            ],
+            [
+              "refund",
+              "p",
+              3,
+              "a"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
       "category": "exact moment",
       "description": "Right after confirming one seat, a user can confirm another whose hold expired in that very second.",
       "hits": {
@@ -1132,6 +1653,30 @@
     {
       "file": "refunds/j38/bug_16.py",
       "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j41/bug_01.py",
+      "reason": "too easy: random use hit it {'small': 0, 'wide': 92} times in 10000 each"
+    },
+    {
+      "file": "refunds/j41/bug_02.py",
+      "reason": "too easy: random use hit it {'small': 0, 'wide': 52} times in 10000 each"
+    },
+    {
+      "file": "refunds/j41/bug_11.py",
+      "reason": "too easy: random use hit it {'small': 0, 'wide': 53} times in 10000 each"
+    },
+    {
+      "file": "refunds/j41/bug_12.py",
+      "reason": "the same mistake as j41/bug_07.py"
+    },
+    {
+      "file": "refunds/j41/bug_15.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "refunds/j41/bug_16.py",
+      "reason": "not needed: ten earlier ones are valid"
     },
     {
       "file": "seats/j39/bug_01.py",

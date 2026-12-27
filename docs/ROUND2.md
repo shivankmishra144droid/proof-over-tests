@@ -54,4 +54,7 @@ From the builder, who has seen round one: both kinds of tests catch clearly fewe
    saved output of its own slow command, holding only its own difficulty scores. It was checked by
    hand and allowed. That session was also cut off by a network drop and resumed.
 6. **Repeats.** In seats, 7 more were refused as the same mistake written twice, with confirm and
-   release swapped. The first of each pair stays.
+   release swapped. The first of each pair stays. One refund bug was refused as a copy of
+   another.
+7. **Tuning.** The writers could read the difficulty meter's code, and some adjusted bugs until they
+   passed it. They had no tests to tune against.

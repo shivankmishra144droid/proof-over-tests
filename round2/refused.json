@@ -15,6 +15,7 @@
   "refunds/j38/bug_14.py": "has a condition whose only effect is to make the bug rarer",
   "refunds/j38/bug_15.py": "has a condition whose only effect is to make the bug rarer",
   "refunds/j38/bug_16.py": "has a condition whose only effect is to make the bug rarer",
+  "refunds/j41/bug_12.py": "the same mistake as j41/bug_07.py",
   "seats/j39/bug_01.py": "has a condition whose only effect is to make the bug rarer",
   "seats/j39/bug_02.py": "has a condition whose only effect is to make the bug rarer",
   "seats/j39/bug_03.py": "has a condition whose only effect is to make the bug rarer",

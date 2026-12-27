@@ -1,0 +1,675 @@
+[
+ {
+  "file": "bug_01.py",
+  "rule": 3,
+  "category": "cleanup one step behind",
+  "description": "Once a second payment is fully refunded, repeating a refund of the previously completed payment no longer returns its first result.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "c"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_02.py",
+  "rule": 10,
+  "category": "cleanup removes other payments' entries",
+  "description": "A refund rejected on one fully refunded payment also forgets the keys of other fully refunded payments.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     1,
+     "c"
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_03.py",
+  "rule": 7,
+  "category": "key reserved before validation",
+  "description": "After a refund of zero or less is rejected, its key stays tied to that payment and is refused on another one.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     0,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     2,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_04.py",
+  "rule": 10,
+  "category": "wrong entry restored",
+  "description": "Repeating a partial refund of a finished payment after another payment was also finished changes the other payment's balance.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     100
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     100,
+     "c"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ],
+    [
+     "refundable",
+     "q"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_05.py",
+  "rule": 6,
+  "category": "eviction on rejection",
+  "description": "After a refund is rejected on one fully refunded payment, another fully refunded id can be captured again.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     1,
+     "c"
+    ],
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refundable",
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_06.py",
+  "rule": 4,
+  "category": "compaction loses information",
+  "description": "After two payments are fully refunded, a key of the first can be reused on another payment with the same amount.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_07.py",
+  "rule": 7,
+  "category": "clean-up on a rejected capture",
+  "description": "A rejected duplicate capture of a fully refunded payment forgets the keys of other finished payments.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     4,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     6,
+     "c"
+    ],
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "q",
+     4,
+     "b"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_08.py",
+  "rule": 9,
+  "category": "validation result cached",
+  "description": "A zero or negative refund is accepted when its key was earlier rejected on that payment for too large an amount.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     11,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     0,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_09.py",
+  "rule": 2,
+  "category": "rejected request leaves state",
+  "description": "After a refund of zero or less is rejected and its key reused on that payment, the rejected amount is netted into the new refund.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     -1,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     2,
+     "a"
+    ],
+    [
+     "refundable",
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_10.py",
+  "rule": 1,
+  "category": "stale limit",
+  "description": "After a key rejected for too large an amount is reused once the payment has shrunk, more than the captured amount can be refunded.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     11,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     5,
+     "b"
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refundable",
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_11.py",
+  "rule": 2,
+  "category": "shared closing record",
+  "description": "Repeating the closing refund of one payment after a different one was closed rewrites the latter's balance.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     100
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     100,
+     "b"
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refundable",
+     "q"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_12.py",
+  "rule": 3,
+  "category": "clean-up before the check",
+  "description": "A rejected duplicate capture of one fully refunded payment forgets the keys of other payments.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "b"
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_13.py",
+  "rule": 3,
+  "category": "compaction overwrites results",
+  "description": "After a second payment is fully refunded, repeating an earlier partial refund of the previous finished payment returns 0 instead of its first result.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "c"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_14.py",
+  "rule": 4,
+  "category": "compaction loses information",
+  "description": "After a second payment is fully refunded, a key of the previous finished payment is accepted again with a different amount.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "b"
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_15.py",
+  "rule": 3,
+  "category": "results cleared on rejection",
+  "description": "After a refund is rejected on one fully refunded payment, repeating a refund of another finished payment returns 0 instead of its first result.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "b"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "c"
+    ],
+    [
+     "refund",
+     "q",
+     1,
+     "d"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_16.py",
+  "rule": 4,
+  "category": "compaction on duplicate capture",
+  "description": "After a rejected duplicate capture of one fully refunded payment, a key of another finished payment is accepted with a different amount.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "a"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "b"
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "a"
+    ]
+   ]
+  }
+ }
+]
