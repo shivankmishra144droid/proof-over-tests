@@ -14,8 +14,13 @@
 <p>{{ hard_difference }}</p>
 <p>A hard bug shows in fewer than 1 of {{ hard.rarer_than }} random uses of its program. The tests are the same ones as
 for the easy bugs. The builder expected 60% to 90% to be caught, which was wrong.</p>
+<p>The third row leaves out the default tests that replay long random series of actions: 14 tests in 14 of
+the 15 default sets. This was done after seeing the results and changes one side only, so it shows what those tests
+were worth. It isn't a fair win for one test per rule, whose own random cases stay in.</p>
 <p>Missed by every set of tests:
 {% for id in hard.missed_by_all %}<a href="/bugs/{{ id }}">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<p>For five of those, the wrong answers were counted: in 50 runs, no test was ever handed one. The tests never reached
+the situation, so there was nothing to notice. <a href="{{ repo }}/blob/main/docs/REPORT.md">The final report</a> takes them one by one.</p>
 <h2>Easy bugs</h2>
 {% endif %}
 <p class="lead">{{ headline }}</p>
@@ -33,9 +38,9 @@ or asked for one property test per written rule. Each suite ran against
 <p>Missed by every suite:
 {% for id in summary.missed_by_all %}<a href="/bugs/{{ id }}">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
 {% endif %}
-{% if summary.arm_c %}<p>Hand-written rule tests (one person, one module):
-{{ summary.arm_c.caught }} of {{ summary.arm_c.of }}.</p>
-{% else %}<p class="soft">The hand-written comparison has not been run yet.</p>{% endif %}
+{% if own %}<p>The AI agent that built this also wrote its own 12 rule tests for bill splitting, after seeing every
+bug and result. They caught {{ own.easy }} of 10 easy bugs and {{ own.hard }} of 10 hard ones. It planted six more ordinary
+bugs too, and every set of tests caught them all. No person has written tests or bugs here.</p>{% endif %}
 
 <h2>Noticed afterwards</h2>
 <p class="soft">Seen only after the results, so these are leads to test, not findings.</p>

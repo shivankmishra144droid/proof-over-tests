@@ -69,3 +69,7 @@ probably include zero.
 10. **Follow-up on the missed bug, after the results.** The five rule-driven `seats` suites were run
    again on `seats-10` with 1,000 tries per rule instead of 200, counting how often the rule's own
    test released one seat while the same user held another (`scripts/more_tries.py`). No score uses it.
+11. **Work meant for the owner, done by the builder.** The owner's 12 `splitter` tests, six planted bugs
+   and spec review (items 2 to 4) were handed to the building agent after all results were known. It
+   had seen every bug and suite. The tests and bugs are in `builder/`, not `byhand/`, and enter no
+   other score. Arm C, a person's tests, was never run.

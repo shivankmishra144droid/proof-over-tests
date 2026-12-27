@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 
-from proof import demo, generate, report
+from proof import builder, demo, generate, report
 
 HERE = Path(__file__).parent
 ROOT = Path(os.environ.get("PROOF_ROOT", "."))
@@ -232,7 +232,8 @@ def results(request: Request) -> HTMLResponse:
     if data and (hard := hard_summary()):
         extra |= {
             "hard": hard,
-            "both": report.rounds_table(data, hard),
+            "both": [*report.rounds_table(data, hard), report.without_random_row(hard)],
+            "own": builder.summary(ROOT),
             "hard_headline": report.hard_headline(hard),
             "hard_difference": report.difference(hard),
             "histories": random_histories(),

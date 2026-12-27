@@ -82,8 +82,8 @@
   <p>The bar and the bugs were fixed before any test ran on them. The tests didn't change.</p>
   <p>Default tests caught more, {{ rare.hits.A }} against {{ rare.hits.B }}, though with {{ hard.bugs }} bugs that gap could still be
   chance. In {{ histories.helped }} of those {{ histories.caught }} catches, one kind of test noticed: it makes hundreds of long random
-  series of actions and checks every step. Nobody asked for it. Bill splitting
-  went the other way.</p>
+  series of actions and checks every step. Nobody asked for it. Leave those
+  tests out and default tests catch only {{ hard.without_random.caught }}.</p>
   </div>
   <div class="scroll"><table>
     <caption>Hard bugs caught, by program</caption>
@@ -140,7 +140,7 @@
     Later changes are <a href="/method">listed</a>, and GitHub re-scores the saved results on every push.</dd></div>
   </dl>
   <p>Built with Python, FastAPI, pytest, Hypothesis, mutmut and GitHub Actions.
-  <a href="{{ repo }}">Read the code</a> or <a href="/results">the full results and limits</a>.</p>
+  <a href="{{ repo }}">Read the code</a> <a href="/results">the full results and limits</a>, or <a href="{{ repo }}/blob/main/docs/REPORT.md">the final report</a>.</p>
   <p class="soft">An AI coding agent wrote the code, the tests and the bugs. The project's owner set the
   question and approved the plan.</p>
 </section>

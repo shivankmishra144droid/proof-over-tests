@@ -69,5 +69,7 @@ Added after the run. Nothing above this line changed.
   points, and the paired test gives p = 0.078.
 - The gap comes from refunds (48 against 18 of 50). Bill splitting went the other way (5 against 15).
 - 7 of the 30 bugs got past all ten suites that faced them.
+- Later, at the owner's request, the default suites were scored again without their random-series
+  tests: 6 of 150. The 67 above stays the result; this second score was chosen after seeing it.
 - Round one's difficulty was measured again with 10,000 tries of each kind instead of 4,000. Its rarest
   bug shows in 1 of 25, not 1 of 23 (`scripts/round1_difficulty.py`).

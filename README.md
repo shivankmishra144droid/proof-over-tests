@@ -18,7 +18,8 @@ a minute.
   too easy, so 30 harder ones were planted and the same tests ran again.
 - **Result:** the tests caught nearly every easy bug and about one in three hard ones. One test per
   rule didn't help. The best catcher was a kind of test nobody asked for: long random series of
-  actions, checked at every step.
+  actions, checked at every step. Without those, default tests caught almost no hard bugs.
+- **More:** the [final report](docs/REPORT.md) covers everything, including five missed bugs explained.
 
 An AI coding agent wrote the code, the tests and the bugs. The project's owner set the question and
 approved the plan.
@@ -30,6 +31,7 @@ approved the plan.
 | --- | --- | --- | --- |
 | Easy bugs | 150 of 150 | 145 of 150 | 295 of 300 |
 | Hard bugs | 67 of 150 | 42 of 150 | 109 of 300 |
+| Hard bugs, random-series tests left out | 6 of 150 | 42 of 150 | 48 of 300 |
 
 **Hard bugs.** Default tests caught more hard bugs than one test per rule, 67 of 150 against 42 of 150, but with 30 bugs that gap could still be chance.
 Difference (one test per rule minus default): -16.7 points per bug, 95% interval -32.7 to -0.7, paired permutation p = 0.078.
@@ -52,8 +54,12 @@ ran on them: see [docs/ROUND2.md](docs/ROUND2.md).
 
 Noticed after seeing the results, so treat these as leads to test, not findings:
 
-- Nearly every hard bug that default tests caught was noticed by a long random series of actions.
-  These tests did best on refunds. On bill splitting, one test per rule caught more.
+- Nearly every hard bug that default tests caught was noticed by a long random series of actions. The
+  third row above leaves those tests out. They were picked after seeing the results and all come from
+  one side, so that row shows what they were worth, not that one test per rule won.
+- Random series did best on refunds. On bill splitting, one test per rule caught more.
+- Five of the seven hard bugs that everyone missed were followed up. No test was ever handed a wrong
+  answer, so none had anything to notice (`scripts/why_missed.py`).
 
 - Some automatic mutants break the check on `Seats(count, hold_seconds)`. The spec states that
   requirement outside its numbered rules, and every rule-driven suite missed them. Asking for one
@@ -120,11 +126,13 @@ More in [docs/DECISIONS.md](docs/DECISIONS.md).
 - Generation sessions were fresh but could see a few background notes about the project owner, and
   the module writers received advice from a stronger reviewer model.
 - Asking for one test per rule also asks for Hypothesis, so the two can't be separated.
-- The hand-written comparison and the owner's own planted bugs have not been done.
+- No person has written tests or bugs here. The AI agent that built the project did that part too
+  (`builder/`), after seeing everything, so it is reported apart and counts in no other score.
 - Generated code runs on your machine with your own access. Read it before running it.
 
 ## Next steps
 
-1. Write the hand-written rule tests for one module and add them as a third arm.
-2. Repeat from a bare command-line session, as a separate replication.
-3. Try a larger module with a vaguer spec, where the two ways of asking have room to differ.
+1. Ask for random-series tests directly and compare them with both ways of asking.
+2. Have a person who hasn't seen the bugs write the rule tests for one module.
+3. Repeat from a bare command-line session, as a separate replication.
+4. Try a larger module with a vaguer spec, where the two ways of asking have room to differ.

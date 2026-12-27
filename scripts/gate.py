@@ -19,7 +19,8 @@ GATES: dict[int, list[str]] = {
     ],
     6: ["uv run pytest -q tests/p6", "uv run proof mutants --verify"],
     7: ["uv run pytest -q tests/p7", "uv run proof score --verify-reproducible",
-        "uv run proof round2 --verify"],
+        "uv run proof round2 --verify",
+        "uv run proof builder --verify"],
     8: [
         "uv run pytest -q tests/p8",
         "uv run python scripts/check_readme.py",

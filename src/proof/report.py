@@ -82,6 +82,14 @@ def rounds_table(
     return rows
 
 
+def without_random_row(hard: dict[str, Any]) -> tuple[str, str, str, str]:
+    left, b = hard["without_random"], hard["arms"]["B"]
+    a = left["caught"]
+    both = f"{a + b['caught']} of {left['of'] + b['of']}"
+    name = "Hard bugs, random-series tests left out"
+    return name, f"{a} of {left['of']}", f"{b['caught']} of {b['of']}", both
+
+
 def resume_line(summary: dict[str, Any], hard: dict[str, Any]) -> str:
     easy, rare = rounds_table(summary, hard)
     suites = 2 * len(summary["arms"]["A"]["modules"]) * summary["suites_per_arm"]

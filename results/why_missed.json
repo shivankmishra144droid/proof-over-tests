@@ -1,0 +1,212 @@
+{
+  "hard-seats-02": {
+    "A/1": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/2": {
+      "set_up": 1,
+      "wrong": 0
+    },
+    "A/3": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/4": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/5": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/1": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/2": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/3": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/4": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/5": {
+      "set_up": 0,
+      "wrong": 0
+    }
+  },
+  "hard-seats-08": {
+    "A/1": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/2": {
+      "set_up": 3,
+      "wrong": 0
+    },
+    "A/3": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/4": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/5": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/1": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/2": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/3": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/4": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/5": {
+      "set_up": 0,
+      "wrong": 0
+    }
+  },
+  "hard-splitter-01": {
+    "A/1": {
+      "set_up": 1,
+      "wrong": 0
+    },
+    "A/2": {
+      "set_up": 313,
+      "wrong": 0
+    },
+    "A/3": {
+      "set_up": 1,
+      "wrong": 0
+    },
+    "A/4": {
+      "set_up": 3002,
+      "wrong": 0
+    },
+    "A/5": {
+      "set_up": 1016,
+      "wrong": 0
+    },
+    "B/1": {
+      "set_up": 400,
+      "wrong": 0
+    },
+    "B/2": {
+      "set_up": 200,
+      "wrong": 0
+    },
+    "B/3": {
+      "set_up": 403,
+      "wrong": 0
+    },
+    "B/4": {
+      "set_up": 600,
+      "wrong": 0
+    },
+    "B/5": {
+      "set_up": 203,
+      "wrong": 0
+    }
+  },
+  "hard-splitter-02": {
+    "A/1": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/2": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/3": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/4": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "A/5": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/1": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/2": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/3": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/4": {
+      "set_up": 0,
+      "wrong": 0
+    },
+    "B/5": {
+      "set_up": 42,
+      "wrong": 0
+    }
+  },
+  "hard-splitter-10": {
+    "A/1": {
+      "set_up": 3,
+      "wrong": 0
+    },
+    "A/2": {
+      "set_up": 2515,
+      "wrong": 0
+    },
+    "A/3": {
+      "set_up": 2,
+      "wrong": 0
+    },
+    "A/4": {
+      "set_up": 12,
+      "wrong": 0
+    },
+    "A/5": {
+      "set_up": 501,
+      "wrong": 0
+    },
+    "B/1": {
+      "set_up": 105,
+      "wrong": 0
+    },
+    "B/2": {
+      "set_up": 135,
+      "wrong": 0
+    },
+    "B/3": {
+      "set_up": 101,
+      "wrong": 0
+    },
+    "B/4": {
+      "set_up": 212,
+      "wrong": 0
+    },
+    "B/5": {
+      "set_up": 207,
+      "wrong": 0
+    }
+  }
+}

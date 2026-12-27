@@ -1,4 +1,4 @@
-"""Write the README's results block from the results files. Nothing is typed by hand."""
+"""Write the results block of the README and the report. None of it is typed by hand."""
 
 import json
 from pathlib import Path
@@ -11,7 +11,8 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 def block(root: Path) -> str:
     summary = json.loads((root / "results/summary.json").read_text(encoding="utf-8"))
     hard = json.loads((root / "results/round2_summary.json").read_text(encoding="utf-8"))
-    both = "\n".join(f"| {' | '.join(row)} |" for row in report.rounds_table(summary, hard))
+    table = [*report.rounds_table(summary, hard), report.without_random_row(hard)]
+    both = "\n".join(f"| {' | '.join(row)} |" for row in table)
     rows = "\n".join(f"| {n} | {a} | {b} |" for n, a, b in report.results_table(summary))
     return (
         f"{START}\n| Runs that caught the bug | Default tests | One test per rule | Both |\n"
@@ -30,9 +31,9 @@ def split(readme: str) -> tuple[str, str]:
 
 def main() -> None:
     root = Path.cwd()
-    path = root / "README.md"
-    before, after = split(path.read_text(encoding="utf-8"))
-    path.write_text(before + block(root) + after, encoding="utf-8", newline="\n")
+    for path in (root / "README.md", root / "docs/REPORT.md"):
+        before, after = split(path.read_text(encoding="utf-8"))
+        path.write_text(before + block(root) + after, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
