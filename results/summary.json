@@ -1,0 +1,408 @@
+{
+  "arm_c": null,
+  "arms": {
+    "A": {
+      "caught_by_any_suite": 30,
+      "high": 30,
+      "low": 30,
+      "mean_share": 1.0,
+      "median": 30,
+      "modules": {
+        "refunds": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "seats": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "splitter": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "totals": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    "B": {
+      "caught_by_any_suite": 29,
+      "high": 29,
+      "low": 29,
+      "mean_share": 0.9666666666666667,
+      "median": 29,
+      "modules": {
+        "refunds": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "seats": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "splitter": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "totals": [
+        29,
+        29,
+        29,
+        29,
+        29
+      ]
+    }
+  },
+  "assertions": {
+    "A": {
+      "error": 115,
+      "exact value": 580,
+      "existence only": 11,
+      "rule": 153
+    },
+    "B": {
+      "error": 73,
+      "exact value": 145,
+      "existence only": 5,
+      "rule": 251
+    }
+  },
+  "bugs_excluded": [],
+  "bugs_planted": 30,
+  "bugs_scored": 30,
+  "catches_resting_on_unpromised_tests": 0,
+  "difference_b_minus_a": -0.03333333333333333,
+  "interval_95": [
+    -0.1,
+    0.0
+  ],
+  "missed_by_all": [],
+  "mutants": {
+    "arms": {
+      "A": {
+        "high": 144,
+        "low": 144,
+        "mean_share": 1.0,
+        "median": 144
+      },
+      "B": {
+        "high": 141,
+        "low": 139,
+        "mean_share": 0.9708333333333334,
+        "median": 140
+      }
+    },
+    "chosen": 166,
+    "missed_by_all": 0,
+    "no_difference_found": 22,
+    "told_apart": 144
+  },
+  "only_a": [
+    "seats-10"
+  ],
+  "only_b": [],
+  "p_value": 1.0,
+  "suites": {
+    "refunds/A/1": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 346
+    },
+    "refunds/A/2": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 335
+    },
+    "refunds/A/3": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 242
+    },
+    "refunds/A/4": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 333
+    },
+    "refunds/A/5": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 349
+    },
+    "refunds/B/1": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "refunds/B/2": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "refunds/B/3": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "refunds/B/4": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "refunds/B/5": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "seats/A/1": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 241
+    },
+    "seats/A/2": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 337
+    },
+    "seats/A/3": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 346
+    },
+    "seats/A/4": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 246
+    },
+    "seats/A/5": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 254
+    },
+    "seats/B/1": {
+      "branch_coverage": 93.8,
+      "caught": 9,
+      "line_coverage": 98.1,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "seats/B/2": {
+      "branch_coverage": 93.8,
+      "caught": 9,
+      "line_coverage": 98.1,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "seats/B/3": {
+      "branch_coverage": 93.8,
+      "caught": 9,
+      "line_coverage": 98.1,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "seats/B/4": {
+      "branch_coverage": 93.8,
+      "caught": 9,
+      "line_coverage": 98.1,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "seats/B/5": {
+      "branch_coverage": 93.8,
+      "caught": 9,
+      "line_coverage": 98.1,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 10
+    },
+    "splitter/A/1": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 342
+    },
+    "splitter/A/2": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 32
+    },
+    "splitter/A/3": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 1132
+    },
+    "splitter/A/4": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 37
+    },
+    "splitter/A/5": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": null,
+      "tests": 530
+    },
+    "splitter/B/1": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 12
+    },
+    "splitter/B/2": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 12
+    },
+    "splitter/B/3": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 12
+    },
+    "splitter/B/4": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 12
+    },
+    "splitter/B/5": {
+      "branch_coverage": 100.0,
+      "caught": 10,
+      "line_coverage": 100.0,
+      "of": 10,
+      "removed": 0,
+      "rules_missing": [],
+      "tests": 12
+    }
+  },
+  "suites_per_arm": 5,
+  "tests_by_triage": {
+    "flaky": 0,
+    "misread": 0,
+    "ok": 5262,
+    "real_bug": 0,
+    "unpromised": 0
+  }
+}

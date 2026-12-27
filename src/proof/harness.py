@@ -17,8 +17,46 @@ from typing import Any
 
 # Fixed seed, no saved examples, 200 examples unless the suite sets its own number.
 CONFTEST = '''
-import json, os
+import json, os, sys
 from hypothesis import settings
+
+
+def _cap_memory(limit=1 << 30):
+    """A broken version that loops while filling a list must not exhaust the machine."""
+    if sys.platform != "win32":
+        import resource
+
+        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    class Basic(ctypes.Structure):
+        _fields_ = [("a", ctypes.c_int64), ("b", ctypes.c_int64), ("flags", wintypes.DWORD),
+                    ("c", ctypes.c_size_t), ("d", ctypes.c_size_t), ("e", wintypes.DWORD),
+                    ("f", ctypes.c_size_t), ("g", wintypes.DWORD), ("h", wintypes.DWORD)]
+
+    class Extended(ctypes.Structure):
+        _fields_ = [("basic", Basic), ("io", ctypes.c_uint64 * 6), ("process", ctypes.c_size_t),
+                    ("job", ctypes.c_size_t), ("peak1", ctypes.c_size_t),
+                    ("peak2", ctypes.c_size_t)]
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel.SetInformationJobObject.argtypes = [
+        wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    job = kernel.CreateJobObjectW(None, None)
+    info = Extended()
+    info.basic.flags = 0x100  # limit each process's memory
+    info.process = limit
+    if not (kernel.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info))
+            and kernel.AssignProcessToJobObject(job, kernel.GetCurrentProcess())):
+        raise OSError(ctypes.get_last_error(), "could not cap memory")
+
+
+_cap_memory()
 
 settings.register_profile(
     "proof", derandomize=True, database=None, deadline=None, max_examples=200
@@ -77,7 +115,7 @@ def verdict(run: Run) -> tuple[bool, str, list[str]]:
         return True, "failed", run.failed
     if run.collect_error:
         return True, "import error", []
-    if run.exit_code not in (0, 1, 5):
+    if run.exit_code not in (0, 5):  # includes "a test failed" with no room left to say which
         return True, "crash", []
     return False, "missed", []
 
@@ -195,7 +233,7 @@ class Task:
         return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
-def run_many(tasks: Sequence[Task], cache: Path, workers: int = 8) -> dict[str, dict[str, Any]]:
+def run_many(tasks: Sequence[Task], cache: Path, workers: int = 5) -> dict[str, dict[str, Any]]:
     """Run tasks in parallel. Finished ones are saved, so a killed run carries on."""
     done: dict[str, dict[str, Any]] = {}
     if cache.exists():

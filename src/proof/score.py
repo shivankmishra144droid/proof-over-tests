@@ -167,7 +167,7 @@ def _matrix(
     return sorted(out, key=lambda r: (r["version"], r["suite"]))
 
 
-def planted(root: Path, workers: int = 8) -> None:
+def planted(root: Path, workers: int = 5) -> None:
     targets = [
         {**b, "path": root / "bugs" / b["module"] / f"{b['id']}.py"} for b in bugs.load(root)
     ]
@@ -175,7 +175,7 @@ def planted(root: Path, workers: int = 8) -> None:
     generate.write_json(root / "results/planted.json", rows)
 
 
-def mutant_runs(root: Path, workers: int = 8) -> None:
+def mutant_runs(root: Path, workers: int = 5) -> None:
     index = generate.read_json(root / "results/mutant_index.json", [])
     targets = [{**m, "path": root / m["path"]} for m in index if m["differs"]]
     rows = _matrix(root, targets, root / ".work/mutants.jsonl", True, workers)

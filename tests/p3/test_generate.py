@@ -40,7 +40,7 @@ def test_reaching_outside_the_folder_is_flagged(tmp_path: Path) -> None:
     folder = "C:\\proof-gen\\j01"
     inside = transcript(tmp_path / "a", "cd /c/proof-gen/j01 && python -m pytest -q")
     assert generate.isolation_violations(inside, folder) == []
-    code = transcript(tmp_path / "d", 'python -c "s = \'if x:\\n    pass\'"')
+    code = transcript(tmp_path / "d", 'python -c "s = \'if to:\\n    pass\'"')
     assert generate.isolation_violations(code, folder) == []
     outside = transcript(tmp_path / "b", "type C:\\Users\\someone\\notes.txt")
     assert generate.isolation_violations(outside, folder)

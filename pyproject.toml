@@ -36,7 +36,7 @@ addopts = "-p no:cacheprovider"
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["generated", "bugs", "byhand", ".work"]
+extend-exclude = ["results", "generated", "bugs", "byhand", ".work"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

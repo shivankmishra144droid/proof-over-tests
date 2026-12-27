@@ -90,3 +90,13 @@ def test_comparer_finds_a_seeded_bug_and_shrinks_it() -> None:
     )
     assert witness is not None
     assert len(witness["ops"]) <= 3
+
+
+def test_a_version_that_eats_memory_is_stopped_and_caught() -> None:
+    hog = MODULE.replace("return a + b", "x = [0] * (10**9)\n    return x")
+    run = harness.run_suite(hog, SUITE)
+    assert harness.verdict(run)[0] and "MemoryError" in "".join(run.messages.values())
+
+
+def test_failure_with_no_logged_test_is_still_a_catch() -> None:
+    assert harness.verdict(harness.Run({}, {}, exit_code=1)) == (True, "crash", [])

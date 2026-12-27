@@ -60,3 +60,9 @@ probably include zero.
 7. **Isolation checker.** It first read empty files, and later took a line break inside a code
    string for a drive letter. Both were fixed and the real transcripts rechecked. No session was
    found reaching outside its folder.
+8. **Memory cap.** The first mutant run exhausted the machine's memory. Each test process is now
+   limited to 1 GB (running out counts as a catch, like a failing test), five run at once, and
+   every mutant run was repeated from scratch. Planted-bug results were completed before the crash.
+9. **Counting fix, made after first seeing scores.** A test run that failed without logging which
+   test (memory exhausted) was counted as missed. It now counts as a catch, for both arms, and every
+   missed or crashed run was repeated.

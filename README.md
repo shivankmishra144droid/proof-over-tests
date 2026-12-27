@@ -7,7 +7,25 @@ relies on generated tests and wants evidence instead of a coverage number.
 ## What it found
 
 <!-- results:start -->
+**No clear difference between the two ways of asking (median 30 of 30 for default tests, 29 of 30 for one test per rule).**
+
+| Measure | Default tests | One test per rule |
+| --- | --- | --- |
+| Planted bugs caught per suite set: median (range) | 30 of 30 (30 to 30) | 29 of 30 (29 to 29) |
+| Average share of suites catching a bug | 100% | 97% |
+| Bugs caught by at least one suite | 30 of 30 | 29 of 30 |
+| Automatic mutants caught, average share | 100% | 97% |
+
+Difference (one test per rule minus default): -3.3 points per bug, 95% interval -10.0 to +0.0, paired permutation p = 1.000.
 <!-- results:end -->
+
+Noticed after seeing the results, so treat these as leads to test, not findings:
+
+- Some automatic mutants break the check on `Seats(count, hold_seconds)`. The spec states that
+  requirement outside its numbered rules, and every rule-driven suite missed them. Asking for one
+  test per numbered rule may narrow attention to the numbered list.
+- The planted bug that rule-driven suites missed (`seats-10`) needs one user to hold two seats.
+- Default tests caught every planted bug, so this experiment had no room to show a gain.
 
 ## How it works
 
@@ -62,7 +80,8 @@ More in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 - Three small modules with clear specs, one model. It says little about large codebases.
 - Planted bugs and tests come from the same model family.
-- Generation sessions were fresh but could see a few background notes about the project owner.
+- Generation sessions were fresh but could see a few background notes about the project owner, and
+  the module writers received advice from a stronger reviewer model.
 - Asking for one test per rule also asks for Hypothesis, so the two can't be separated.
 - The hand-written comparison and the owner's own planted bugs have not been done.
 - Generated code runs on your machine with your own access. Read it before running it.
