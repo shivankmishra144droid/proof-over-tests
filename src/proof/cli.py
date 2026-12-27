@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from proof import bugs, generate, harness, mutate, score
+from proof import bugs, generate, harness, mutate, round2, score
 
 
 def _fail(problems: list[str], success: str) -> int:
@@ -90,6 +90,9 @@ def main() -> None:
     mutants.add_argument("--verify", action="store_true")
     scoring = commands.add_parser("score")
     scoring.add_argument("--verify-reproducible", action="store_true")
+    second = commands.add_parser("round2", help="the round with hard bugs")
+    for flag in ("--build", "--run", "--score", "--verify"):
+        second.add_argument(flag, action="store_true")
     commands.add_parser("freeze-byhand")
     args = parser.parse_args()
     root = Path.cwd()
@@ -142,5 +145,18 @@ def main() -> None:
                            "Scoring the saved results again gives the same summary."))  # fmt: skip
         generate.write_json(path, summary)
         print(f"Wrote {path}")
+    elif args.command == "round2":
+        path = root / "results/round2_summary.json"
+        if args.build:
+            round2.build(root)
+        if args.run:
+            round2.run(root)
+        if args.score:
+            generate.write_json(path, round2.summarize(root))
+        if args.verify:
+            problems = round2.verify(root)
+            if json.loads(json.dumps(round2.summarize(root))) != generate.read_json(path, None):
+                problems.append("round2_summary.json differs from a fresh scoring")
+            sys.exit(_fail(problems, "Round two's bugs are frozen, rare and scored."))
     elif args.command == "freeze-byhand":
         print("\n".join(score.freeze_byhand(root)))
