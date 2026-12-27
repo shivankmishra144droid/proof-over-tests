@@ -1,0 +1,9 @@
+{
+  "builder/bugs/builder-refunds-1.py": "d9b49066d0d5c51201845da26109ecf809b4615ae1d87fd79e4ea0f614d8549a",
+  "builder/bugs/builder-refunds-2.py": "c358cab467b1574d2db2f353d149c7e77e71d18ee62d972066032d68982ed89e",
+  "builder/bugs/builder-refunds-3.py": "739ddca71a0b2ef5ae36550464ca6af42b4bfc8f9966a52a5c9472f7aed32659",
+  "builder/bugs/builder-seats-1.py": "bcb5536a6c95265509a7b36a07ea3f1de760c16e1ecacd3e5ea7e087ec3b13eb",
+  "builder/bugs/builder-seats-2.py": "f5aa6d83380025beba45f92e2248fcb6b5ce4ffb1a1f7a8906317077b9ae9452",
+  "builder/bugs/builder-seats-3.py": "73a5dc06acd8914bf9071fe9185d33c7e62b262156fd3d9dcb9238c562205ffc",
+  "builder/test_splitter.py": "41b5bee256047c6faba1259502165e0e817bd0340f96b8a927561b10743c63d2"
+}

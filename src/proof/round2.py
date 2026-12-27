@@ -43,6 +43,17 @@ TOP_UP = (  # added for a second session, after reading the first one's candidat
     "as \"only when sold out\": those are refused. Prefer stale caches, state left behind, "
     "clean-up that removes too much or too little, missed resets and steps in the wrong order."
 )
+# The default tests that replay a random series of operations and compare the module with a small
+# model of the spec. Chosen by reading every default suite; only splitter/A/3 has none.
+RANDOM_SERIES = {
+    **{f"refunds/A/{n}": "test_random_operations_match_model" for n in (1, 3, 5)},
+    **{f"refunds/A/{n}": "test_random_operations_match_spec_model" for n in (2, 4)},
+    **{f"seats/A/{n}": "test_random_operations_match_model" for n in range(1, 6)},
+    "splitter/A/1": "test_random_operations",
+    "splitter/A/2": "test_balances_match_model_and_sum_to_zero",
+    "splitter/A/4": "test_random_properties",
+    "splitter/A/5": "test_random_operations",
+}
 CHECK = '''import json, sys
 from pathlib import Path
 from proof import difficulty
@@ -176,6 +187,33 @@ def run(root: Path, workers: int = 5) -> None:
     generate.write_json(root / "results/round2.json", rows)
 
 
+def run_without_random(root: Path, workers: int = 5) -> None:
+    """Score the default suites again with their random-series test left out.
+
+    Suites without such a test keep their saved results. This was decided after seeing the scores.
+    """
+    targets = [
+        {**b, "path": root / "round2/bugs" / b["module"] / f"{b['id']}.py"} for b in load(root)
+    ]
+    cache = root / ".work/round2_without.jsonl"
+    rows = score._matrix(root, targets, cache, False, workers, RANDOM_SERIES)
+    generate.write_json(root / "results/round2_without_random.json", rows)
+
+
+def without_random(root: Path) -> dict[str, Any]:
+    """The hard bugs scored with every random-series test left out."""
+    full = generate.read_json(root / "results/round2.json", [])
+    again = generate.read_json(root / "results/round2_without_random.json", [])
+    rows = [r for r in full if r["suite"] not in RANDOM_SERIES] + again
+    default = [r for r in rows if r["arm"] == "A"]
+    return {
+        "tests_left_out": RANDOM_SERIES,
+        "caught": sum(r["caught"] for r in default),
+        "of": len(default),
+        "modules": {m: sum(r["caught"] for r in default if r["module"] == m) for m in MODULES},
+    }
+
+
 def summarize(root: Path) -> dict[str, Any]:
     settings = generate.config(root)
     listed = load(root)
@@ -208,6 +246,7 @@ def summarize(root: Path) -> dict[str, Any]:
         "p_value": score.sign_flip(
             differences, settings["permutation_rounds"], settings["seed"]
         ),
+        "without_random": without_random(root),
         "missed_by_all": [i for i in ids if not any(
             matrix[i][arm][k] for arm in ("A", "B") for k in runs)],
     }  # fmt: skip

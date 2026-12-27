@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from proof import bugs, generate, harness, mutate, round2, score
+from proof import bugs, builder, generate, harness, mutate, round2, score
 
 
 def _fail(problems: list[str], success: str) -> int:
@@ -91,8 +91,11 @@ def main() -> None:
     scoring = commands.add_parser("score")
     scoring.add_argument("--verify-reproducible", action="store_true")
     second = commands.add_parser("round2", help="the round with hard bugs")
-    for flag in ("--build", "--run", "--score", "--verify"):
+    for flag in ("--build", "--run", "--run-without-random", "--score", "--verify"):
         second.add_argument(flag, action="store_true")
+    own = commands.add_parser("builder", help="the builder's own tests and bugs")
+    for flag in ("--freeze", "--run", "--verify"):
+        own.add_argument(flag, action="store_true")
     commands.add_parser("freeze-byhand")
     args = parser.parse_args()
     root = Path.cwd()
@@ -151,6 +154,8 @@ def main() -> None:
             round2.build(root)
         if args.run:
             round2.run(root)
+        if args.run_without_random:
+            round2.run_without_random(root)
         if args.score:
             generate.write_json(path, round2.summarize(root))
         if args.verify:
@@ -158,5 +163,12 @@ def main() -> None:
             if json.loads(json.dumps(round2.summarize(root))) != generate.read_json(path, None):
                 problems.append("round2_summary.json differs from a fresh scoring")
             sys.exit(_fail(problems, "Round two's bugs are frozen, rare and scored."))
+    elif args.command == "builder":
+        if args.freeze:
+            sys.exit(_fail(builder.freeze(root), "The builder's tests and bugs are frozen."))
+        if args.run:
+            builder.run(root)
+        if args.verify:
+            sys.exit(_fail(builder.verify(root), "The builder's work is unchanged and scored."))
     elif args.command == "freeze-byhand":
         print("\n".join(score.freeze_byhand(root)))

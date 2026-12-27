@@ -1,0 +1,38 @@
+[
+  {
+    "id": "builder-refunds-1",
+    "module": "refunds",
+    "rule": 5,
+    "description": "A refund of exactly what is left is rejected, so a payment can never become refunded."
+  },
+  {
+    "id": "builder-refunds-2",
+    "module": "refunds",
+    "rule": 7,
+    "description": "A duplicate capture is rejected but has already overwritten the captured amount."
+  },
+  {
+    "id": "builder-refunds-3",
+    "module": "refunds",
+    "rule": 3,
+    "description": "Repeating a key with the same request refunds a second time."
+  },
+  {
+    "id": "builder-seats-1",
+    "module": "seats",
+    "rule": 9,
+    "description": "Seat 0 is accepted."
+  },
+  {
+    "id": "builder-seats-2",
+    "module": "seats",
+    "rule": 10,
+    "description": "counts() still counts holds that have expired."
+  },
+  {
+    "id": "builder-seats-3",
+    "module": "seats",
+    "rule": 6,
+    "description": "Releasing a hold that has expired returns True."
+  }
+]

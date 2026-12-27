@@ -127,15 +127,27 @@ def verify_triage(root: Path) -> list[str]:
 
 
 def _matrix(
-    root: Path, targets: list[dict[str, Any]], cache: Path, stop_first: bool, workers: int
-) -> list[dict[str, Any]]:
-    """Run every suite of a module against every broken version of that module."""
+    root: Path, targets: list[dict[str, Any]], cache: Path, stop_first: bool, workers: int,
+    without: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:  # fmt: skip
+    """Run every suite of a module against every broken version of that module.
+
+    ``without`` names one test to leave out per suite, and then only those suites run.
+    """
     found = generate.read_json(root / "results/triage.json", {})
     seconds = generate.read_json(root / "results/runtime.json", {})
     tasks, rows = [], []
     for suite in suites(root):
+        if without is not None and suite["id"] not in without:
+            continue
         entry = found[suite["id"]]
         removed = [t for t, c in entry["tests"].items() if c in REMOVED]
+        if without is not None:
+            named = f"::{without[suite['id']]}"
+            left_out = [t for t in entry["tests"] if t.split("[")[0].endswith(named)]
+            if not left_out:
+                raise SystemExit(f"{suite['id']} has no test {named}")
+            removed += left_out
         unpromised = {t for t, c in entry["tests"].items() if c == "unpromised"}
         usable = [t for t in entry["tests"] if t not in removed]
         for target in targets:
