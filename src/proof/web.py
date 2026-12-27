@@ -33,15 +33,26 @@ def summary() -> dict[str, Any] | None:
     return found
 
 
+def hard_summary() -> dict[str, Any] | None:
+    found: dict[str, Any] | None = generate.read_json(ROOT / "results/round2_summary.json", None)
+    return found
+
+
 def rules(module: str) -> list[str]:
     text = (ROOT / "specs" / f"{module}.md").read_text(encoding="utf-8")
     return re.findall(r"^\d+\. (.+)$", text, flags=re.MULTILINE)
 
 
 def bugs() -> list[dict[str, Any]]:
-    """Each planted bug with how many suites of each arm caught it."""
-    listed = generate.read_json(ROOT / "bugs/manifest.json", {"bugs": []})["bugs"]
-    rows = generate.read_json(ROOT / "results/planted.json", [])
+    """Each planted bug of both rounds with how many suites of each arm caught it."""
+    listed = [
+        {**bug, "hard": hard, "path": ROOT / folder / bug["module"] / f"{bug['id']}.py"}
+        for hard, folder, manifest in ((False, "bugs", "bugs/manifest.json"),
+                                       (True, "round2/bugs", "round2/manifest.json"))
+        for bug in generate.read_json(ROOT / manifest, {"bugs": []})["bugs"]
+    ]  # fmt: skip
+    rows = [r for name in ("planted", "round2")
+            for r in generate.read_json(ROOT / f"results/{name}.json", [])]  # fmt: skip
     for bug in listed:
         mine = [r for r in rows if r["version"] == bug["id"]]
         bug["arms"] = {
@@ -59,10 +70,9 @@ def bugs() -> list[dict[str, Any]]:
 
 def diff(bug: dict[str, Any], around: int = 3) -> list[tuple[str, str]]:
     original = ROOT / "generated" / bug["module"] / "module.py"
-    broken = ROOT / "bugs" / bug["module"] / f"{bug['id']}.py"
     lines = difflib.unified_diff(
         original.read_text(encoding="utf-8").splitlines(),
-        broken.read_text(encoding="utf-8").splitlines(),
+        bug["path"].read_text(encoding="utf-8").splitlines(),
         lineterm="",
         n=around,
     )
@@ -121,10 +131,12 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-def wall(arm: str) -> list[list[bool]]:
+def wall(arm: str, hard: bool = False) -> list[list[bool]]:
     """One row per test suite, one square per planted bug: was it caught?"""
-    rows = [r for r in generate.read_json(ROOT / "results/planted.json", []) if r["arm"] == arm]
-    order = [b["id"] for b in generate.read_json(ROOT / "bugs/manifest.json", {"bugs": []})["bugs"]]
+    scores, listed = ("round2", "round2") if hard else ("planted", "bugs")
+    rows = [r for r in generate.read_json(ROOT / f"results/{scores}.json", []) if r["arm"] == arm]
+    listing = generate.read_json(ROOT / listed / "manifest.json", {"bugs": []})["bugs"]
+    order = [bug["id"] for bug in listing]
     caught = {(r["suite"].rsplit("/", 1)[1], r["version"]): r["caught"] for r in rows}
     runs = sorted({run for run, _ in caught})
     return [[caught[run, bug] for bug in order if (run, bug) in caught] for run in runs]
@@ -137,11 +149,31 @@ def stats(data: dict[str, Any], walls: dict[str, list[list[bool]]]) -> dict[str,
     return {
         "suites": suites,
         "tests": sum(data["tests_by_triage"].values()),
-        "planted": planted,
-        "caught": sum(sum(row) for rows in walls.values() for row in rows),
         "mutants": mutants,
-        "runs": planted + mutants * suites // len(generate.MODULES),
+        "runs": 2 * planted + mutants * suites // len(generate.MODULES),  # two rounds
     }
+
+
+def rounds(easy: dict[str, Any], hard: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the opening shows: every run of both rounds, by way of asking."""
+    out = []
+    for name, data, is_hard in (("Easy bugs", easy, False), ("Hard bugs", hard, True)):
+        walls = {arm: wall(arm, is_hard) for arm in ("A", "B")}
+        out.append({
+            "name": name, "walls": walls,
+            "hits": {arm: sum(data["arms"][arm]["totals"]) for arm in walls},
+            "of": {arm: sum(map(len, rows)) for arm, rows in walls.items()},
+        })  # fmt: skip
+    return out
+
+
+def random_histories() -> dict[str, int]:
+    """Hard bugs caught by default tests, and how many a long random series helped to catch."""
+    caught = [r["tests"] for r in generate.read_json(ROOT / "results/round2.json", [])
+              if r["arm"] == "A" and r["caught"]]  # fmt: skip
+    names = ("random_operations", "match_model")
+    helped = sum(any(name in test for test in tests for name in names) for tests in caught)
+    return {"helped": helped, "caught": len(caught)}
 
 
 def scenario(bug: str) -> dict[str, Any]:
@@ -154,13 +186,15 @@ def scenario(bug: str) -> dict[str, Any]:
 def home(request: Request, bug: str = "refunds-03") -> HTMLResponse:
     chosen = scenario(bug)
     data = summary()
+    hard = hard_summary()
     walls = {arm: wall(arm) for arm in ("A", "B")}
+    easiest = generate.read_json(ROOT / "results/round1_difficulty.json", None)
     planted = next(b for b in bugs() if b["id"] == bug)
     return page(request, "home.html", bug=planted, chosen=chosen, scenarios=demo.SCENARIOS,
                 shown=demo.receipts(ROOT, bug, chosen["steps"]), paid=demo.PAID,
-                tries=demo.TRIES, code=refund_code(planted), rules=rules("refunds"), walls=walls,
-                hits={a: sum(map(sum, w)) for a, w in walls.items()},
-                of={a: sum(map(len, w)) for a, w in walls.items()}, follow_up=follow_up(),
+                tries=demo.TRIES, code=refund_code(planted), rules=rules("refunds"), hard=hard,
+                rounds=rounds(data, hard) if data and hard else [], histories=random_histories(),
+                easy_rate=round(easiest["tries"] / easiest["rarest_hits"]) if easiest else None,
                 stats=stats(data, walls) if data else None)  # fmt: skip
 
 
@@ -193,6 +227,15 @@ def results(request: Request) -> HTMLResponse:
             "headline": report.headline(data),
             "table": report.results_table(data),
             "difference": report.difference(data),
+            "follow_up": follow_up(),
+        }
+    if data and (hard := hard_summary()):
+        extra |= {
+            "hard": hard,
+            "both": report.rounds_table(data, hard),
+            "hard_headline": report.hard_headline(hard),
+            "hard_difference": report.difference(hard),
+            "histories": random_histories(),
         }
     return page(request, "results.html", **extra)
 
@@ -229,4 +272,5 @@ def guess(request: Request, n: int = 0, answer: str | None = None) -> HTMLRespon
 def method(request: Request) -> HTMLResponse:
     specs = {m: rules(m) for m in generate.MODULES}
     registered = (ROOT / "docs/PREREGISTRATION.md").read_text(encoding="utf-8")
-    return page(request, "method.html", specs=specs, registered=registered)
+    second = (ROOT / "docs/ROUND2.md").read_text(encoding="utf-8")
+    return page(request, "method.html", specs=specs, registered=registered, second=second)

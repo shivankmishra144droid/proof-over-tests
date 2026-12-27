@@ -3,6 +3,21 @@
 {% block body %}
 <h1>Results in full</h1>
 {% if summary %}
+{% if hard %}
+<div class="scroll"><table>
+  <caption>Runs that caught their bug</caption>
+  <thead><tr><th scope="col">Round</th><th scope="col">{{ arm_names.A }}</th><th scope="col">{{ arm_names.B }}</th><th scope="col">Both</th></tr></thead>
+  <tbody>{% for name, a, b, all in both %}<tr><th scope="row">{{ name }}</th><td>{{ a }}</td><td>{{ b }}</td><td>{{ all }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<h2>Hard bugs</h2>
+<p class="lead">{{ hard_headline }}</p>
+<p>{{ hard_difference }}</p>
+<p>A hard bug shows in fewer than 1 of {{ hard.rarer_than }} random uses of its program. The tests are the same ones as
+for the easy bugs. The builder expected 60% to 90% to be caught, which was wrong.</p>
+<p>Missed by every set of tests:
+{% for id in hard.missed_by_all %}<a href="/bugs/{{ id }}">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<h2>Easy bugs</h2>
+{% endif %}
 <p class="lead">{{ headline }}</p>
 <p>A coding agent wrote three small Python modules. Fresh sessions of it then wrote
 {{ summary.suites_per_arm }} test suites per module in each of two ways: asked simply for tests,
@@ -25,16 +40,21 @@ or asked for one property test per written rule. Each suite ran against
 <h2>Noticed afterwards</h2>
 <p class="soft">Seen only after the results, so these are leads to test, not findings.</p>
 <ul>
+  {% if hard %}<li>{{ histories.helped }} of the {{ histories.caught }} hard bugs default tests caught were noticed by a test that makes long
+  random series of actions. It did best on refunds and worst on bill splitting, where one test per
+  rule caught more.</li>{% endif %}
   <li>Some automatic mutants break a requirement the spec states outside its numbered rules. Every
   one-test-per-rule suite missed them.</li>
-  <li>The planted bug those suites missed, <a href="/bugs/seats-10">seats-10</a>, needs one user to
+  <li>The easy bug those suites missed, <a href="/bugs/seats-10">seats-10</a>, needs one user to
   release a seat while holding another. Their random cases rarely got there, and five times as many
   tries didn't catch it.</li>
-  <li>Default tests caught every planted bug, so there was no room to show a gain.</li>
+  <li>Default tests caught every easy bug, so that round had no room to show a gain.</li>
 </ul>
 
 <h2>Limits</h2>
 <ul>
+  <li>The hard round was planned after the easy one was scored. Its difficulty check is itself random
+  use, so it picks bugs that random tests find hard.</li>
   <li>Three small, clearly specified modules and one model. Nothing here says how this goes on large code.</li>
   <li>The planted bugs were written by the same model family that wrote the tests.</li>
   <li>The sessions were fresh but not bare: each could see a few background notes. See <a href="/method">Method</a>.</li>

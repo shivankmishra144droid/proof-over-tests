@@ -1,0 +1,91 @@
+{
+  "arms": {
+    "A": {
+      "caught": 67,
+      "mean_share": 0.44666666666666666,
+      "modules": {
+        "refunds": [
+          10,
+          10,
+          8,
+          10,
+          10
+        ],
+        "seats": [
+          4,
+          5,
+          1,
+          1,
+          3
+        ],
+        "splitter": [
+          0,
+          4,
+          0,
+          0,
+          1
+        ]
+      },
+      "of": 150,
+      "totals": [
+        14,
+        19,
+        9,
+        11,
+        14
+      ]
+    },
+    "B": {
+      "caught": 42,
+      "mean_share": 0.28,
+      "modules": {
+        "refunds": [
+          2,
+          5,
+          5,
+          4,
+          2
+        ],
+        "seats": [
+          2,
+          3,
+          0,
+          2,
+          2
+        ],
+        "splitter": [
+          2,
+          3,
+          4,
+          3,
+          3
+        ]
+      },
+      "of": 150,
+      "totals": [
+        6,
+        11,
+        9,
+        9,
+        7
+      ]
+    }
+  },
+  "bugs": 30,
+  "difference_b_minus_a": -0.16666666666666666,
+  "interval_95": [
+    -0.3266666666666666,
+    -0.006666666666666687
+  ],
+  "missed_by_all": [
+    "hard-splitter-01",
+    "hard-splitter-02",
+    "hard-splitter-09",
+    "hard-splitter-10",
+    "hard-seats-02",
+    "hard-seats-08",
+    "hard-seats-10"
+  ],
+  "p_value": 0.07820921790782093,
+  "rarer_than": 200
+}

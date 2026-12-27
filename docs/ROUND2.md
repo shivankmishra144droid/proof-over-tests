@@ -58,3 +58,16 @@ From the builder, who has seen round one: both kinds of tests catch clearly fewe
    another.
 7. **Tuning.** The writers could read the difficulty meter's code, and some adjusted bugs until they
    passed it. They had no tests to tune against.
+
+## What happened
+Added after the run. Nothing above this line changed.
+
+- Default tests caught 67 of 150 and one test per rule caught 42 of 150. In round one it was 150 and
+  145 of 150.
+- The prediction was wrong. It said 60% to 90% for both kinds. They caught 45% and 28%.
+- Default tests did come out ahead, but not surely: the 95% interval for the difference is -33 to -1
+  points, and the paired test gives p = 0.078.
+- The gap comes from refunds (48 against 18 of 50). Bill splitting went the other way (5 against 15).
+- 7 of the 30 bugs got past all ten suites that faced them.
+- Round one's difficulty was measured again with 10,000 tries of each kind instead of 4,000. Its rarest
+  bug shows in 1 of 25, not 1 of 23 (`scripts/round1_difficulty.py`).

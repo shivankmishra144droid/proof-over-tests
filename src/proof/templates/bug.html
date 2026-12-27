@@ -5,6 +5,7 @@
 <p><a href="/bugs">All bugs</a></p>
 <h1 class="small">{{ bug.description[0]|upper }}{{ bug.description[1:] }}</h1>
 <p><strong>It breaks rule {{ bug.rule }}</strong>, according to its writer: {{ rule|code }}</p>
+{% if bug.hard %}<p>This is a hard bug: it showed in {{ bug.hits.small + bug.hits.wide }} of {{ "{:,}".format(2 * bug.tries) }} random uses.</p>{% endif %}
 <h2>The change</h2>
 <pre class="code" tabindex="0">{% for kind, line in diff if kind != 'where' %}<span class="{{ kind }}">{{ line }}</span>{% endfor %}</pre>
 <h2>How to see it go wrong</h2>

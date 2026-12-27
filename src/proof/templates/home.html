@@ -3,30 +3,36 @@
 {% block body %}
 <section class="opening">
   <h1>Can AI-written tests catch bugs?</h1>
-  <p class="lead">Break the code on purpose, then see whether the tests notice.
-  {% if stats %}Each square is one set of AI-written tests facing one planted bug. Green caught it. <a href="#demo">Try one yourself</a>.{% endif %}</p>
-  {% if stats %}
-  <div class="walls">
-    {% for arm, words in [('A', 'Asked simply for tests'), ('B', 'Asked for one test per rule')] %}
-    <figure>
-      {{ squares(walls[arm], words ~ ': caught in ' ~ hits[arm] ~ ' of ' ~ of[arm] ~ ' runs') }}
-      <figcaption>{{ words }} <strong>{{ hits[arm] }} of {{ of[arm] }}</strong></figcaption>
-    </figure>
-    {% endfor %}
+  <p class="lead">{% if rounds %}Easy bugs, nearly always. Hard bugs, about one time in three. Each square is one set of
+  AI-written tests facing one bug planted on purpose. Green caught it, red missed it.{% endif %}
+  <a href="#demo">Try one yourself</a>.</p>
+  {% for round in rounds %}
+  <div class="round">
+    <h2>{{ round.name }}: {{ round.hits.A + round.hits.B }} of {{ round.of.A + round.of.B }} caught</h2>
+    <div class="walls">
+      {% for arm, words in [('A', 'Asked simply for tests'), ('B', 'Asked for one test per rule')] %}
+      <figure>
+        {{ squares(round.walls[arm], round.name ~ ', ' ~ words|lower ~ ': caught in ' ~ round.hits[arm] ~ ' of ' ~ round.of[arm] ~ ' runs') }}
+        <figcaption>{{ words }} <strong>{{ round.hits[arm] }} of {{ round.of[arm] }}</strong></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
   </div>
-  {% endif %}
+  {% endfor %}
 </section>
 
-{% if stats %}
+{% if rounds %}
+{% set easy, rare = rounds %}
 <dl class="star">
   <div><dt>Situation</dt><dd>AI now writes code and the tests that check it. When those tests pass, it
   doesn't show they would catch a mistake.</dd></div>
   <div><dt>Task</dt><dd>Measure how many bugs AI-written tests catch, and whether asking for one test per
   rule catches more.</dd></div>
-  <div><dt>Action</dt><dd>Plant {{ summary.bugs_scored }} bugs in three AI-written programs. Build a tool that runs
-  {{ stats.suites }} sets of AI-written tests against them.</dd></div>
-  <div><dt>Result</dt><dd>{{ stats.caught }} of {{ stats.planted }} runs caught the bug. One test per rule didn't help, and
-  <a href="#missed">one bug showed why</a>.</dd></div>
+  <div><dt>Action</dt><dd>Build a tool that runs {{ stats.suites }} sets of AI-written tests against planted bugs. Every
+  easy bug got caught, so plant {{ hard.bugs }} harder ones and run the same tests again.</dd></div>
+  <div><dt>Result</dt><dd>They caught {{ easy.hits.A + easy.hits.B }} of {{ easy.of.A + easy.of.B }} on easy bugs and
+  {{ rare.hits.A + rare.hits.B }} of {{ rare.of.A + rare.of.B }} on hard ones. One test per rule didn't help.
+  <a href="#hard">See why</a>.</dd></div>
 </dl>
 {% endif %}
 
@@ -65,28 +71,50 @@
   <p class="soft">Each test tries up to {{ tries }} random cases here. The experiment used 200 unless a test set its own number.</p>
 </section>
 
-{% if stats %}
-<section id="missed">
-  <h2>The bug that got past</h2>
+{% if rounds %}
+{% set names = {'refunds': 'Refunds', 'seats': 'Seat booking', 'splitter': 'Bill splitting'} %}
+<section id="hard">
+  <h2>The first bugs were too easy</h2>
   <div class="past">
   <div>
-  <p class="lead">You hold two seats and release one. The broken code releases both.</p>
-  <p>All five sets of rule-by-rule tests have a test for this, and all five missed it. Those tests
-  try random cases.{% if follow_up %} In {{ ["none", "one", "two", "three", "four", "all"][follow_up.never] }} of the five, the random cases never once
-  released one seat while holding another, even with five times as many tries.{% endif %}
-  Knowing the rule wasn't enough. The test also has to reach the right situation.</p>
-  <p><a href="/bugs/seats-10">See this bug</a> or <a href="/guess">guess which tests caught the others</a>.</p>
+  <p class="lead">Using the programs at random met every one of the first {{ summary.bugs_scored }} bugs, the rarest in about
+  1 of {{ easy_rate }} tries. The hard ones show up in fewer than 1 of {{ hard.rarer_than }}.</p>
+  <p>The bar and the bugs were fixed before any test ran on them. The tests didn't change.</p>
+  <p>Default tests caught more, {{ rare.hits.A }} against {{ rare.hits.B }}, though with {{ hard.bugs }} bugs that gap could still be
+  chance. In {{ histories.helped }} of those {{ histories.caught }} catches, one kind of test noticed: it makes hundreds of long random
+  series of actions and checks every step. Nobody asked for it. Bill splitting
+  went the other way.</p>
+  </div>
+  <div class="scroll"><table>
+    <caption>Hard bugs caught, by program</caption>
+    <thead><tr><td></td><th scope="col">{{ arm_names.A }}</th><th scope="col">{{ arm_names.B }}</th></tr></thead>
+    <tbody>{% for module, name in names.items() %}<tr><th scope="row">{{ name }}</th>
+      {% for arm in ('A', 'B') %}<td>{{ hard.arms[arm].modules[module]|sum }} of {{ hard.arms[arm].of // 3 }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  </div>
+</section>
+
+{% if 'hard-seats-08' in hard.missed_by_all %}
+<section id="missed">
+  <h2>A bug every set of tests missed</h2>
+  <div class="past">
+  <div>
+  <p class="lead">You ask for a taken seat and are refused. It frees up, you take it, and the booking still fails.</p>
+  <p>The broken code remembers the refusal and applies it to your new hold. It only happens when all
+  of this falls in the same second. {{ hard.missed_by_all|length }} of the {{ hard.bugs }} hard bugs got past every set of tests.</p>
+  <p><a href="/bugs/hard-seats-08">See this bug</a> or <a href="/guess">guess which tests caught the others</a>.</p>
   </div>
   <table class="seats">
-    <thead><tr><td></td><th scope="col">Seat 2</th><th scope="col">Seat 3</th></tr></thead>
+    <thead><tr><td></td><th scope="col">Should be</th><th scope="col">With the bug</th></tr></thead>
     <tbody>
-      <tr><th scope="row">You hold both</th><td class="held">Yours</td><td class="held">Yours</td></tr>
-      <tr><th scope="row">Release seat 3</th><td class="held">Yours</td><td>Free</td></tr>
-      <tr><th scope="row">With the bug</th><td class="lost">Free</td><td>Free</td></tr>
+      <tr><th scope="row">You ask for a taken seat</th><td>Refused</td><td>Refused</td></tr>
+      <tr><th scope="row">It frees up, you take it</th><td class="held">Yours</td><td class="held">Yours</td></tr>
+      <tr><th scope="row">You confirm it</th><td class="held">Booked</td><td class="lost">Refused</td></tr>
     </tbody>
   </table>
   </div>
 </section>
+{% endif %}
 
 <section>
   <h2>How it works</h2>
@@ -94,8 +122,8 @@
     <li><strong>Write the rules</strong> for three small programs: refunds, seat booking and bill splitting.</li>
     <li><strong>AI writes each program.</strong> It is then frozen.</li>
     <li><strong>AI writes ten sets of tests</strong> for each, in two ways, without seeing any bug.</li>
-    <li><strong>Plant ten bugs</strong> in each, every one shown to break the rules.</li>
-    <li><strong>Run every set</strong> against every bug and score it.</li>
+    <li><strong>Plant ten easy bugs</strong> in each, run every set against them, and score it.</li>
+    <li><strong>Plant ten hard bugs</strong> in each, then run the same tests again.</li>
   </ol>
 </section>
 
@@ -108,7 +136,7 @@
     program and on a second, separately written version.</dd></div>
     <div><dt>Some changes change nothing</dt><dd>Of {{ summary.mutants.chosen }} automatic code changes,
     {{ summary.mutants.no_difference_found }} never behaved differently in a search, so they don't count as misses.</dd></div>
-    <div><dt>It is easy to fool yourself</dt><dd>The scoring rules were committed before any code was generated.
+    <div><dt>It is easy to fool yourself</dt><dd>Each round's rules were committed before its bugs were written.
     Later changes are <a href="/method">listed</a>, and GitHub re-scores the saved results on every push.</dd></div>
   </dl>
   <p>Built with Python, FastAPI, pytest, Hypothesis, mutmut and GitHub Actions.

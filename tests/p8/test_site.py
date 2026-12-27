@@ -67,3 +67,15 @@ def test_wall_matches_the_summary() -> None:
     assert data is not None
     for arm in ("A", "B"):
         assert [sum(row) for row in web.wall(arm)] == data["arms"][arm]["totals"]
+
+
+def test_hard_wall_matches_its_summary() -> None:
+    data = web.hard_summary()
+    assert data is not None
+    for arm in ("A", "B"):
+        assert [sum(row) for row in web.wall(arm, hard=True)] == data["arms"][arm]["totals"]
+
+
+def test_both_rounds_are_listed() -> None:
+    assert [bug["hard"] for bug in web.bugs()].count(True) == 30
+    assert len(web.bugs()) == 60

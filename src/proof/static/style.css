@@ -44,13 +44,15 @@ button:disabled { opacity: .55; cursor: progress; }
 .squares rect { fill: var(--green); }
 .squares path { stroke: var(--red); stroke-width: 2.6; stroke-linecap: round; }
 .squares rect, .squares path { transform-box: fill-box; transform-origin: center; }
-.walls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: 2.5rem 0 0; }
+.round { margin-top: 2rem; }
+.round h2 { font-size: 1.6rem; margin: 0; }
+.walls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: .9rem 0 0; }
 .walls rect { animation: land .35s var(--ease) calc(var(--i) * 11ms) backwards; }
 .walls path { animation: miss .6s var(--ease) calc(2s + var(--i) * 130ms) backwards; }
 @keyframes land { from { fill: var(--rule); scale: .3; } }
 @keyframes miss { from { opacity: 0; scale: 4; } }
 figure { margin: 0; }
-figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: .9rem; }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: .6rem; }
 
 .star { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 2.5rem; margin: 3.5rem 0 0; }
 .star dt, .facts dt { font: 600 1.5rem/1.2 Head, sans-serif; }
@@ -127,7 +129,9 @@ input { font: inherit; width: 7rem; padding: .55rem .7rem; border: 1px solid var
 .bugs span, .who p { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; color: var(--soft); }
 .bugs .squares, .who .squares { width: 4rem; flex: none; }
 .who { display: flex; flex-wrap: wrap; gap: .5rem 3rem; margin-bottom: 1rem; }
+.bugs + h3 { margin-top: 2rem; }
 .scroll { overflow-x: auto; }
+caption { text-align: left; color: var(--soft); padding-bottom: .5rem; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: .7rem 1rem .7rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
 

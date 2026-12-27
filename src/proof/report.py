@@ -54,21 +54,40 @@ def difference(summary: dict[str, Any]) -> str:
     )
 
 
-def resume_line(summary: dict[str, Any]) -> str:
-    a, b = summary["arms"]["A"], summary["arms"]["B"]
-    of = summary["bugs_scored"]
-    suites = 2 * len(summary["arms"]["A"]["modules"]) * summary["suites_per_arm"]
-    lead = "Built a harness that measures whether AI-written tests catch bugs; "
-    if summary["interval_95"][0] > 0:
-        return (
-            f"{lead}asking for one test per spec rule caught a median "
-            f"{b['median']:g}/{of} planted bugs against {a['median']:g}/{of} for default "
-            f"tests, across {suites} generated suites."
-        )
-    mutants = summary["mutants"]
-    extra = f" and {mutants['told_apart']} mutants" if mutants else ""
+def hard_headline(hard: dict[str, Any]) -> str:
+    a, b = hard["arms"]["A"], hard["arms"]["B"]
+    counts = f"{a['caught']} of {a['of']} against {b['caught']} of {b['of']}"
+    low, high = hard["interval_95"]
+    if low <= 0 <= high:
+        return f"No clear difference on hard bugs either: {counts}."
+    more, fewer = (ARM_NAMES["B"], "default tests") if low > 0 else (
+        ARM_NAMES["A"], "one test per rule")  # fmt: skip
+    if hard["p_value"] < 0.05:
+        return f"{more} caught more hard bugs than {fewer}: {counts}."
     return (
-        f"{lead}scored {suites} generated suites on {of} planted bugs{extra} and found "
-        f"no clear gain from asking for one test per spec rule (median {b['median']:g}/{of} "
-        f"against {a['median']:g}/{of})."
+        f"{more} caught more hard bugs than {fewer}, {counts}, but with {hard['bugs']} bugs "
+        "that gap could still be chance."
+    )
+
+
+def rounds_table(
+    summary: dict[str, Any], hard: dict[str, Any]
+) -> list[tuple[str, str, str, str]]:
+    """Runs that caught their bug: round, default, one per rule, both."""
+    rows = []
+    for name, data in (("Easy bugs", summary), ("Hard bugs", hard)):
+        of = hard["arms"]["A"]["of"]
+        a, b = (sum(data["arms"][arm]["totals"]) for arm in ("A", "B"))
+        rows.append((name, f"{a} of {of}", f"{b} of {of}", f"{a + b} of {2 * of}"))
+    return rows
+
+
+def resume_line(summary: dict[str, Any], hard: dict[str, Any]) -> str:
+    easy, rare = rounds_table(summary, hard)
+    suites = 2 * len(summary["arms"]["A"]["modules"]) * summary["suites_per_arm"]
+    return (
+        f"Built a harness that measures whether AI-written tests catch bugs; ran {suites} "
+        f"generated test suites against {summary['bugs_scored'] + hard['bugs']} planted bugs: "
+        f"they caught {easy[3]} easy cases but only {rare[3]} rare ones (bugs seen in under "
+        f"1 in {hard['rarer_than']} random uses)."
     )

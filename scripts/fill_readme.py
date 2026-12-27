@@ -1,4 +1,4 @@
-"""Write the README's results block from results/summary.json. Nothing is typed by hand."""
+"""Write the README's results block from the results files. Nothing is typed by hand."""
 
 import json
 from pathlib import Path
@@ -10,9 +10,14 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 
 def block(root: Path) -> str:
     summary = json.loads((root / "results/summary.json").read_text(encoding="utf-8"))
+    hard = json.loads((root / "results/round2_summary.json").read_text(encoding="utf-8"))
+    both = "\n".join(f"| {' | '.join(row)} |" for row in report.rounds_table(summary, hard))
     rows = "\n".join(f"| {n} | {a} | {b} |" for n, a, b in report.results_table(summary))
     return (
-        f"{START}\n**{report.headline(summary)}**\n\n"
+        f"{START}\n| Runs that caught the bug | Default tests | One test per rule | Both |\n"
+        f"| --- | --- | --- | --- |\n{both}\n\n"
+        f"**Hard bugs.** {report.hard_headline(hard)}\n{report.difference(hard)}\n\n"
+        f"**Easy bugs.** {report.headline(summary)}\n\n"
         f"| Measure | Default tests | One test per rule |\n| --- | --- | --- |\n{rows}\n\n"
         f"{report.difference(summary)}\n{END}"
     )

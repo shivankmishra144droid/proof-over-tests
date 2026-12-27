@@ -1,4 +1,4 @@
-"""Write docs/RESUME.md from results/summary.json. --check compares instead of writing."""
+"""Write docs/RESUME.md from the results files. --check compares instead of writing."""
 
 import json
 import sys
@@ -9,9 +9,10 @@ from proof import report
 
 def text(root: Path) -> str:
     summary = json.loads((root / "results/summary.json").read_text(encoding="utf-8"))
+    hard = json.loads((root / "results/round2_summary.json").read_text(encoding="utf-8"))
     return (
         "# Resume line\n\n"
-        f"{report.resume_line(summary)}\n\n"
+        f"{report.resume_line(summary, hard)}\n\n"
         "Before using it: an AI agent wrote the harness, the tests and the planted bugs. "
         "Claim only what you can explain, and say which parts you did.\n"
     )

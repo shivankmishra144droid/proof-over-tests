@@ -7,16 +7,18 @@ tests notice.
 run real AI-written tests against it. The free server sleeps when idle, so the first load can take
 a minute.
 
-![The home page: 300 squares, one per run, with five red crosses where a bug got past](docs/screenshot.jpg)
+![The home page: one square per run. Easy bugs are nearly all green; hard bugs are mostly red crosses](docs/screenshot.jpg)
 
 - **Situation:** AI now writes code and the tests that check it. When those tests pass, it doesn't
   show they would catch a mistake.
 - **Task:** measure how many bugs AI-written tests catch, and whether asking for one test per rule
   catches more.
-- **Action:** plant 30 bugs in three AI-written programs, and build a tool that runs 30 sets of
-  AI-written tests against them, each run in its own folder with time and memory limits.
-- **Result:** the numbers are below. One test per rule didn't help. The bug those tests missed
-  needs a person to release one seat while holding another, and their random cases rarely got there.
+- **Action:** build a tool that runs 30 sets of AI-written tests against bugs planted in three
+  AI-written programs, each run in its own folder with time and memory limits. The first 30 bugs were
+  too easy, so 30 harder ones were planted and the same tests ran again.
+- **Result:** the tests caught nearly every easy bug and about one in three hard ones. One test per
+  rule didn't help. The best catcher was a kind of test nobody asked for: long random series of
+  actions, checked at every step.
 
 An AI coding agent wrote the code, the tests and the bugs. The project's owner set the question and
 approved the plan.
@@ -24,7 +26,15 @@ approved the plan.
 ## What it found
 
 <!-- results:start -->
-**No clear difference between the two ways of asking (median 30 of 30 for default tests, 29 of 30 for one test per rule).**
+| Runs that caught the bug | Default tests | One test per rule | Both |
+| --- | --- | --- | --- |
+| Easy bugs | 150 of 150 | 145 of 150 | 295 of 300 |
+| Hard bugs | 67 of 150 | 42 of 150 | 109 of 300 |
+
+**Hard bugs.** Default tests caught more hard bugs than one test per rule, 67 of 150 against 42 of 150, but with 30 bugs that gap could still be chance.
+Difference (one test per rule minus default): -16.7 points per bug, 95% interval -32.7 to -0.7, paired permutation p = 0.078.
+
+**Easy bugs.** No clear difference between the two ways of asking (median 30 of 30 for default tests, 29 of 30 for one test per rule).
 
 | Measure | Default tests | One test per rule |
 | --- | --- | --- |
@@ -36,14 +46,21 @@ approved the plan.
 Difference (one test per rule minus default): -3.3 points per bug, 95% interval -10.0 to +0.0, paired permutation p = 1.000.
 <!-- results:end -->
 
+A hard bug shows in fewer than 1 in 200 random uses of its program; every easy one shows in at least 1
+in 25. The bar, the 30 hard bugs and a prediction (which was wrong) were committed before any test
+ran on them: see [docs/ROUND2.md](docs/ROUND2.md).
+
 Noticed after seeing the results, so treat these as leads to test, not findings:
+
+- Nearly every hard bug that default tests caught was noticed by a long random series of actions.
+  These tests did best on refunds. On bill splitting, one test per rule caught more.
 
 - Some automatic mutants break the check on `Seats(count, hold_seconds)`. The spec states that
   requirement outside its numbered rules, and every rule-driven suite missed them. Asking for one
   test per numbered rule may narrow attention to the numbered list.
-- The planted bug that rule-driven suites missed (`seats-10`) needs one user to release a seat while
+- The easy bug that rule-driven suites missed (`seats-10`) needs one user to release a seat while
   holding another. Five times as many tries didn't catch it (`scripts/more_tries.py`).
-- Default tests caught every planted bug, so this experiment had no room to show a gain.
+- Default tests caught every easy bug, so that round had no room to show a gain.
 
 ## How it works
 
@@ -98,6 +115,8 @@ More in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 - Three small modules with clear specs, one model. It says little about large codebases.
 - Planted bugs and tests come from the same model family.
+- The hard round was planned after the easy one was scored. Its difficulty check is itself random
+  use, so it picks bugs that random tests find hard.
 - Generation sessions were fresh but could see a few background notes about the project owner, and
   the module writers received advice from a stronger reviewer model.
 - Asking for one test per rule also asks for Hypothesis, so the two can't be separated.

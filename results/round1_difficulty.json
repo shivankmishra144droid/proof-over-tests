@@ -1,0 +1,126 @@
+{
+  "hits": {
+    "refunds-01": {
+      "small": 408,
+      "wide": 0
+    },
+    "refunds-02": {
+      "small": 1659,
+      "wide": 0
+    },
+    "refunds-03": {
+      "small": 177,
+      "wide": 3171
+    },
+    "refunds-04": {
+      "small": 255,
+      "wide": 3567
+    },
+    "refunds-05": {
+      "small": 17,
+      "wide": 2253
+    },
+    "refunds-06": {
+      "small": 139,
+      "wide": 1963
+    },
+    "refunds-07": {
+      "small": 384,
+      "wide": 3446
+    },
+    "refunds-08": {
+      "small": 499,
+      "wide": 1500
+    },
+    "refunds-09": {
+      "small": 1948,
+      "wide": 3427
+    },
+    "refunds-10": {
+      "small": 82,
+      "wide": 3418
+    },
+    "seats-01": {
+      "small": 734,
+      "wide": 1956
+    },
+    "seats-02": {
+      "small": 465,
+      "wide": 5205
+    },
+    "seats-03": {
+      "small": 899,
+      "wide": 2601
+    },
+    "seats-04": {
+      "small": 639,
+      "wide": 5802
+    },
+    "seats-05": {
+      "small": 3724,
+      "wide": 8203
+    },
+    "seats-06": {
+      "small": 213,
+      "wide": 1164
+    },
+    "seats-07": {
+      "small": 262,
+      "wide": 1860
+    },
+    "seats-08": {
+      "small": 465,
+      "wide": 5037
+    },
+    "seats-09": {
+      "small": 46,
+      "wide": 825
+    },
+    "seats-10": {
+      "small": 101,
+      "wide": 644
+    },
+    "splitter-01": {
+      "small": 8403,
+      "wide": 9719
+    },
+    "splitter-02": {
+      "small": 3774,
+      "wide": 7143
+    },
+    "splitter-03": {
+      "small": 6047,
+      "wide": 8723
+    },
+    "splitter-04": {
+      "small": 3311,
+      "wide": 0
+    },
+    "splitter-05": {
+      "small": 4132,
+      "wide": 7994
+    },
+    "splitter-06": {
+      "small": 6181,
+      "wide": 9311
+    },
+    "splitter-07": {
+      "small": 1680,
+      "wide": 0
+    },
+    "splitter-08": {
+      "small": 1446,
+      "wide": 0
+    },
+    "splitter-09": {
+      "small": 2847,
+      "wide": 0
+    },
+    "splitter-10": {
+      "small": 2941,
+      "wide": 0
+    }
+  },
+  "rarest_hits": 408,
+  "tries": 10000
+}
