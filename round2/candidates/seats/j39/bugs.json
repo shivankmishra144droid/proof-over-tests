@@ -1,0 +1,713 @@
+[
+ {
+  "file": "bug_01.py",
+  "rule": 1,
+  "category": "wrong refactor",
+  "description": "A seat confirmed in its last second while the map is sold out keeps its hold entry, so it can be released afterwards.",
+  "witness": {
+   "new": [
+    2,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     2
+    ],
+    [
+     "release",
+     "a",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_02.py",
+  "rule": 2,
+  "category": "exact moment",
+  "description": "On a sold-out map, a seat released and re-held within one second can be taken by another user in that second.",
+  "witness": {
+   "new": [
+    2,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     2
+    ],
+    [
+     "confirm",
+     "c",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_03.py",
+  "rule": 2,
+  "category": "shortcut",
+  "description": "On a sold-out map, a user whose released seat was taken over in the same second is told they still hold it.",
+  "witness": {
+   "new": [
+    2,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     2
+    ],
+    [
+     "confirm",
+     "c",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_04.py",
+  "rule": 3,
+  "category": "wrong clean-up",
+  "description": "When a confirm sells the last seat and others were already sold, the buyer's other hold in its last second is dropped a second early.",
+  "witness": {
+   "new": [
+    3,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     3
+    ],
+    [
+     "confirm",
+     "c",
+     3
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "confirm",
+     "a",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_05.py",
+  "rule": 3,
+  "category": "leftover state",
+  "description": "With seats nearly sold out, releasing an older hold and taking it back in the same second keeps the earlier expiry.",
+  "witness": {
+   "new": [
+    2,
+    3
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     2
+    ],
+    [
+     "confirm",
+     "c",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_06.py",
+  "rule": 4,
+  "category": "exact moment",
+  "description": "Right after confirming one seat, a user can confirm another whose hold expired in that very second.",
+  "witness": {
+   "new": [
+    2,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     2
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_07.py",
+  "rule": 4,
+  "category": "shortcut",
+  "description": "A user who released a seat can still confirm it after another user holds it from the same second on a sold-out map.",
+  "witness": {
+   "new": [
+    2,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     2
+    ],
+    [
+     "confirm",
+     "c",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_08.py",
+  "rule": 5,
+  "category": "leftover state",
+  "description": "release() returns True on a confirmed seat when the user released, re-held, confirmed and released it within one second.",
+  "witness": {
+   "new": [
+    1,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_09.py",
+  "rule": 5,
+  "category": "retry shortcut",
+  "description": "After at least three seats are all sold, repeating the last confirm in the same second returns True again.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "confirm",
+     "a",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     3
+    ],
+    [
+     "confirm",
+     "a",
+     3
+    ],
+    [
+     "confirm",
+     "a",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_10.py",
+  "rule": 6,
+  "category": "exact moment",
+  "description": "Right after releasing one seat, a user can release another whose hold expired in that very second.",
+  "witness": {
+   "new": [
+    2,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "release",
+     "a",
+     2
+    ],
+    [
+     "release",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_11.py",
+  "rule": 6,
+  "category": "retry shortcut",
+  "description": "Once a seat is sold and the map is full, release, another user's hold and a repeated release in one second make the repeat report success.",
+  "witness": {
+   "new": [
+    2,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     2
+    ],
+    [
+     "confirm",
+     "c",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_12.py",
+  "rule": 7,
+  "category": "wrong refactor",
+  "description": "Holding your own seat again restarts its timer if you confirmed a different seat in that same second.",
+  "witness": {
+   "new": [
+    2,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "confirm",
+     "a",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_13.py",
+  "rule": 7,
+  "category": "leftover state",
+  "description": "A user who released another seat in the same second, and holds nothing new since, restarts the timer of a seat they already hold.",
+  "witness": {
+   "new": [
+    2,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "release",
+     "a",
+     2
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_14.py",
+  "rule": 8,
+  "category": "wrong clean-up",
+  "description": "Releasing a seat in the second it was held, when that empties the last free spot, drops the user's hold that is in its last second.",
+  "witness": {
+   "new": [
+    3,
+    2
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     3
+    ],
+    [
+     "confirm",
+     "c",
+     3
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "release",
+     "a",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_15.py",
+  "rule": 8,
+  "category": "wrong refactor",
+  "description": "Confirming a seat when two are already sold and none is free also drops the buyer's other holds made in the same second.",
+  "witness": {
+   "new": [
+    4,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     3
+    ],
+    [
+     "confirm",
+     "c",
+     3
+    ],
+    [
+     "hold",
+     "c",
+     4
+    ],
+    [
+     "confirm",
+     "c",
+     4
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_16.py",
+  "rule": 10,
+  "category": "wrong clean-up",
+  "description": "Once three seats are confirmed and the rest are held, counts() counts one user's seats held in the same second only once.",
+  "witness": {
+   "new": [
+    5,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "c",
+     3
+    ],
+    [
+     "confirm",
+     "c",
+     3
+    ],
+    [
+     "hold",
+     "c",
+     4
+    ],
+    [
+     "confirm",
+     "c",
+     4
+    ],
+    [
+     "hold",
+     "c",
+     5
+    ],
+    [
+     "confirm",
+     "c",
+     5
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ]
+   ]
+  }
+ }
+]

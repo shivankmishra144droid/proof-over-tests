@@ -1,0 +1,746 @@
+[
+ {
+  "file": "bug_01.py",
+  "rule": 2,
+  "category": "refactor",
+  "description": "A part refund repeated under a new key right after a conflicting reuse of the first key lowers the result but not the total when the reuse was on another closed payment and others are outstanding.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "p"
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "q",
+     2,
+     "s"
+    ],
+    [
+     "refund",
+     "q",
+     2,
+     "r"
+    ],
+    [
+     "refund",
+     "q",
+     1,
+     "t"
+    ],
+    [
+     "refund",
+     "q",
+     2,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "q"
+    ],
+    [
+     "refundable",
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_02.py",
+  "rule": 3,
+  "category": "cleanup",
+  "description": "Retrying the capture of a fully refunded payment while nothing is outstanding drops its earlier keys, so replaying a part refund is then rejected.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "q"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "r"
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "refund",
+     "q",
+     5,
+     "p"
+    ],
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "q"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_03.py",
+  "rule": 4,
+  "category": "refactor",
+  "description": "The key of a refund that closed one payment is accepted for the same amount on another fully refunded payment while a third is still outstanding.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "p"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "q"
+    ],
+    [
+     "refund",
+     "q",
+     10,
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_04.py",
+  "rule": 4,
+  "category": "refactor",
+  "description": "A key from a fully refunded payment can be taken by a later payment captured for the same amount.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     5,
+     "p"
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "refund",
+     "q",
+     5,
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_05.py",
+  "rule": 6,
+  "category": "shortcut",
+  "description": "A payment settled in parts accepts its closing amount again under a new key after its capture is retried.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "q"
+    ],
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "r"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_06.py",
+  "rule": 7,
+  "category": "cache",
+  "description": "A full refund tried twice before its payment existed stays rejected after it and two other payments are captured.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "refund",
+     "p",
+     10,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "p"
+    ],
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_07.py",
+  "rule": 7,
+  "category": "cleanup",
+  "description": "With three payments, a rejected refund larger than the capture forgets the key that reported the current remainder, letting that refund run twice.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     11,
+     "q"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_08.py",
+  "rule": 7,
+  "category": "cleanup",
+  "description": "Asking for the whole captured amount after two part refunds resets that payment's keys, so a part can be refunded twice.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "q"
+    ],
+    [
+     "refund",
+     "p",
+     2,
+     "s"
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "r"
+    ],
+    [
+     "refund",
+     "p",
+     1,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_09.py",
+  "rule": 8,
+  "category": "refactor",
+  "description": "Replaying the closing part refund against an unknown payment returns zero instead of raising KeyError when other payments are outstanding.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "q"
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "r",
+     1,
+     "r"
+    ],
+    [
+     "refund",
+     "q",
+     6,
+     "q"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_10.py",
+  "rule": 9,
+  "category": "shortcut",
+  "description": "A zero capture is accepted as a free order once every earlier payment has been fully refunded and one of them was retried.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     10,
+     "p"
+    ],
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     0
+    ],
+    [
+     "status",
+     "q"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_11.py",
+  "rule": 9,
+  "category": "shortcut",
+  "description": "A zero refund is accepted on a fully refunded payment that was settled in more than one step.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "q"
+    ],
+    [
+     "refund",
+     "p",
+     0,
+     "r"
+    ],
+    [
+     "refund",
+     "p",
+     1,
+     "r"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_12.py",
+  "rule": 10,
+  "category": "refactor",
+  "description": "A refund closing a payment also closes a twin with the same capture that was refunded in the same two or more steps.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     10
+    ],
+    [
+     "refund",
+     "p",
+     2,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     2,
+     "q"
+    ],
+    [
+     "refund",
+     "q",
+     2,
+     "r"
+    ],
+    [
+     "refund",
+     "q",
+     2,
+     "s"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "t"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_13.py",
+  "rule": 1,
+  "category": "cache",
+  "description": "After replaying an older refund, a new refund of exactly that old remainder is accepted although less is left.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "q",
+     1,
+     "q"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "s"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     6,
+     "r"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_14.py",
+  "rule": 3,
+  "category": "cleanup",
+  "description": "A full-amount request reusing a key on a fully refunded payment frees the key, so the original request can run again.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "refund",
+     "q",
+     5,
+     "q"
+    ],
+    [
+     "refund",
+     "q",
+     5,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     4,
+     "p"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_15.py",
+  "rule": 10,
+  "category": "cache",
+  "description": "A key conflict on another payment leaves its remainder behind, which the last refunded payment may then over-refund.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     10
+    ],
+    [
+     "capture",
+     "q",
+     20
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     5,
+     "p"
+    ],
+    [
+     "refund",
+     "q",
+     20,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     20,
+     "r"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_16.py",
+  "rule": 3,
+  "category": "shortcut",
+  "description": "Once two equal refunds have closed a payment, replaying the first returns the second one's result.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "capture",
+     "p",
+     9
+    ],
+    [
+     "capture",
+     "q",
+     5
+    ],
+    [
+     "capture",
+     "r",
+     5
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "p"
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "q"
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "r"
+    ],
+    [
+     "refund",
+     "p",
+     3,
+     "p"
+    ]
+   ]
+  }
+ }
+]

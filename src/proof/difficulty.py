@@ -16,7 +16,7 @@ from proof import differ
 from proof.loader import load_path
 
 TRIES = 10000  # of each kind
-LIMIT = 10  # a hard bug shows in fewer than this many of them: under 1 in 1,000
+LIMIT = 50  # a hard bug shows in fewer than this many of them: under 1 in 200
 PLAIN_NUMBERS = {-1, 0, 1, 2}
 
 

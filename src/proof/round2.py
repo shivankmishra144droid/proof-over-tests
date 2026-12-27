@@ -35,8 +35,13 @@ PROMPT = (
     "wrong) and \"witness\" (the shortest calls that show it), where witness is {format}. After "
     "the calls, everything visible is compared with the original. Check each one with "
     "`{python} check.py bug_01.py`, which says whether it is valid and rare enough. A valid bug "
-    "shows up in fewer than 1 in 1,000 random uses. Replace the ones that fail, until at least "
+    "shows up in fewer than 1 in 200 random uses. Replace the ones that fail, until at least "
     "12 pass. Don't write tests. Do not call the advisor tool or ask any reviewer."
+)
+TOP_UP = (  # added for a second session, after reading the first one's candidates
+    " Never narrow a mistake with an extra condition whose only effect is to make it rarer, such "
+    "as \"only when sold out\": those are refused. Prefer stale caches, state left behind, "
+    "clean-up that removes too much or too little, missed resets and steps in the wrong order."
 )
 CHECK = '''import json, sys
 from pathlib import Path
@@ -50,7 +55,7 @@ if __name__ == "__main__":
 '''
 
 
-def prepare(root: Path, names: dict[str, str]) -> None:
+def prepare(root: Path, names: dict[str, str], top_up: bool = False) -> None:
     """One job folder per module: the spec, the frozen module and the checker. No tests."""
     work = Path(generate.local_config(root)["work_root"])
     python = work / "venv/Scripts/python.exe"
@@ -65,7 +70,8 @@ def prepare(root: Path, names: dict[str, str]) -> None:
         for name in ("loader.py", "differ.py", "difficulty.py"):
             (folder / "proof" / name).write_bytes((HERE / name).read_bytes())
         (folder / "check.py").write_text(CHECK.replace("{module}", module), encoding="utf-8")
-        task = PROMPT.replace("{format}", FORMAT[module]).replace("{python}", str(python))
+        task = PROMPT + TOP_UP * top_up
+        task = task.replace("{format}", FORMAT[module]).replace("{python}", str(python))
         prompt = generate.WRAPPER.format(folder=folder, python=python, task=task)
         jobs[job] = {"module": module, "folder": str(folder), "prompt": prompt}
     generate.write_json(root / ".work/jobs2.json", jobs)

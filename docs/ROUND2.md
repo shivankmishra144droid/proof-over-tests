@@ -37,3 +37,16 @@ From the builder, who has seen round one: both kinds of tests catch clearly fewe
   Most suites here use random testing.
 - The builder has read round one's results and some suites. The bug writers have not.
 - The bugs and tests come from the same model family.
+
+## Changes made before any test ran on these bugs
+1. **The bar moved from 1 in 1,000 to 1 in 200.** The first three sessions were asked for 1 in
+   1,000. For seats and refunds most of what they wrote was an ordinary mistake plus a condition
+   that only made it rarer, such as "only when sold out". Small programs leave little room for an
+   honest mistake that rare. 1 in 200 is still about eight times rarer than round one's rarest bug.
+2. **What "nobody would write by accident" means.** A bug is refused if it has a condition whose only
+   effect is to make it rarer. That refused 11 of 16 for seats, 2 of 16 for splitter and all 16 for
+   refunds.
+3. **Second sessions** (one for seats at the old bar, one for refunds at the new one) were also told
+   this, and to prefer stale caches, state left behind, wrong clean-up and missed resets.
+4. **Reviewer advice.** The splitter session asked a stronger reviewer model once, before writing,
+   although told not to. Its reply can't be read. That session had no tests or results in view.

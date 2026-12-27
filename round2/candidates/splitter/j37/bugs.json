@@ -1,0 +1,654 @@
+[
+ {
+  "file": "bug_01.py",
+  "rule": 10,
+  "category": "stale cache",
+  "description": "After simplify, if other people come to hold the same set of balance amounts, the old plan is returned.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     10,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     10
+    ],
+    [
+     "add",
+     "b",
+     10,
+     [
+      [
+       "a",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_02.py",
+  "rule": 10,
+  "category": "incremental update",
+  "description": "Paying a planned amount to someone other than the planned receiver still drops that payment from the plan.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     10,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ],
+    [
+     "settle",
+     "b",
+     "c",
+     10
+    ],
+    [
+     "simplify"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_03.py",
+  "rule": 2,
+  "category": "cached value mutated",
+  "description": "Repeating an expense whose payer is among the sharers reuses a split that was edited in place.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     10,
+     [
+      [
+       "a",
+       1
+      ],
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "a",
+     10,
+     [
+      [
+       "a",
+       1
+      ],
+      [
+       "b",
+       1
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_04.py",
+  "rule": 10,
+  "category": "missing break",
+  "description": "When two debts exactly match two of three or more credits, a zero payment can appear.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "a",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "c",
+     7,
+     [
+      [
+       "d",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "e",
+     9,
+     [
+      [
+       "f",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_05.py",
+  "rule": 9,
+  "category": "undo shortcut",
+  "description": "Reversing a settlement after other activity restores an old snapshot and loses that activity.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     5
+    ],
+    [
+     "add",
+     "c",
+     5,
+     [
+      [
+       "d",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "a",
+     "b",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_06.py",
+  "rule": 9,
+  "category": "duplicate guard",
+  "description": "Repeating a settlement right after it cleared the sender is silently ignored.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     5
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_07.py",
+  "rule": 5,
+  "category": "cache key too small",
+  "description": "A second expense with the same payer, amount and people but other weights adding to the same total reuses the first split.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     12,
+     [
+      [
+       "b",
+       2
+      ],
+      [
+       "c",
+       2
+      ]
+     ]
+    ],
+    [
+     "add",
+     "a",
+     12,
+     [
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       3
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_08.py",
+  "rule": 7,
+  "category": "fairness tweak",
+  "description": "Two similar expenses in a row give the leftover paisa to different people, so order changes balances.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     3,
+     [
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "a",
+     3,
+     [
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_09.py",
+  "rule": 8,
+  "category": "validation cache",
+  "description": "A bad weight is accepted when the same payer and people were used in an earlier expense.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     10,
+     [
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "a",
+     10,
+     [
+      [
+       "b",
+       3
+      ],
+      [
+       "c",
+       -1
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_10.py",
+  "rule": 10,
+  "category": "over-eager filter",
+  "description": "A new debt identical to an earlier settlement that squared both people is left out of simplify.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     5
+    ],
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_11.py",
+  "rule": 9,
+  "category": "early return",
+  "description": "A payment between known people while a group of three or more is square is ignored.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     6,
+     [
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     3
+    ],
+    [
+     "settle",
+     "c",
+     "a",
+     3
+    ],
+    [
+     "settle",
+     "a",
+     "b",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_12.py",
+  "rule": 10,
+  "category": "stale skip set",
+  "description": "Someone present at an all-square simplify who then only settles is left out of later plans.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "a",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ],
+    [
+     "settle",
+     "a",
+     "c",
+     5
+    ],
+    [
+     "simplify"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_13.py",
+  "rule": 10,
+  "category": "weak cache check",
+  "description": "A later state with the same debtors, creditors, total and largest credit gets the old plan.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "c",
+     5,
+     [
+      [
+       "d",
+       1
+      ]
+     ]
+    ],
+    [
+     "simplify"
+    ],
+    [
+     "settle",
+     "b",
+     "d",
+     2
+    ],
+    [
+     "simplify"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_14.py",
+  "rule": 12,
+  "category": "reset",
+  "description": "A settlement that squares a larger group drops the bystanders from balances.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     6,
+     [
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     3
+    ],
+    [
+     "settle",
+     "c",
+     "a",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_15.py",
+  "rule": 9,
+  "category": "tidy-up",
+  "description": "A settlement that leaves both people at zero removes them from balances.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "a",
+     5,
+     [
+      [
+       "b",
+       1
+      ]
+     ]
+    ],
+    [
+     "settle",
+     "b",
+     "a",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_16.py",
+  "rule": 4,
+  "category": "cached ordering",
+  "description": "After a payer's earlier expense of the same amount, size and total weight, new names go last when handing out leftovers.",
+  "witness": {
+   "new": [],
+   "ops": [
+    [
+     "add",
+     "x",
+     3,
+     [
+      [
+       "c",
+       1
+      ],
+      [
+       "d",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     "x",
+     3,
+     [
+      [
+       "a",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    ]
+   ]
+  }
+ }
+]
