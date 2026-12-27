@@ -1,0 +1,616 @@
+[
+ {
+  "file": "bug_01.py",
+  "rule": 4,
+  "category": "stale record",
+  "description": "A user who releases a seat, takes it back and waits past the first hold's end cannot confirm it.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     4
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_02.py",
+  "rule": 6,
+  "category": "stale record",
+  "description": "A user who releases a seat, takes it back and waits past the first hold's end cannot release it.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     4
+    ],
+    [
+     "release",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_03.py",
+  "rule": 4,
+  "category": "released ticket not expired",
+  "description": "Confirming a re-taken seat is refused in the exact second when its earlier released hold would have ended.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     4
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_04.py",
+  "rule": 6,
+  "category": "released ticket not expired",
+  "description": "Releasing a re-taken seat is refused in the exact second when its earlier released hold would have ended.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     4
+    ],
+    [
+     "release",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_05.py",
+  "rule": 4,
+  "category": "refusal cache not cleared",
+  "description": "A user refused a confirm stays refused after that hold is released and they take the seat themselves.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_06.py",
+  "rule": 6,
+  "category": "refusal cache shared across calls",
+  "description": "A user refused a confirm cannot release the seat after it is freed and they take it.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_07.py",
+  "rule": 3,
+  "category": "lazy expiry queue",
+  "description": "A seat released and re-taken is freed early when the same user takes another seat after the first hold's end.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "tick",
+     4
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_08.py",
+  "rule": 4,
+  "category": "per-second refusal cache",
+  "description": "A user refused a hold cannot confirm the seat if it is released and they take it in the same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_09.py",
+  "rule": 6,
+  "category": "per-second refusal cache",
+  "description": "A user refused a hold cannot release the seat if it is released and they take it in the same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_10.py",
+  "rule": 7,
+  "category": "per-second refusal cache",
+  "description": "After a refused confirm, holding the seat again returns False though the user took it in that same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_11.py",
+  "rule": 4,
+  "category": "per-second refusal cache",
+  "description": "After a refused release, the user cannot confirm the seat though they took it in that same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_12.py",
+  "rule": 6,
+  "category": "per-second refusal cache",
+  "description": "After a refused confirm, the user cannot release the seat though they took it in that same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "b",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_13.py",
+  "rule": 8,
+  "category": "cleanup removes too much",
+  "description": "Confirming a seat frees a seat the user released earlier that someone else now holds.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "b",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "confirm",
+     "a",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_14.py",
+  "rule": 4,
+  "category": "holder memo not invalidated",
+  "description": "A released seat can still be confirmed if another user tried to confirm it earlier in the same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "b",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "confirm",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_15.py",
+  "rule": 10,
+  "category": "duplicate log entry",
+  "description": "A seat released and re-held by the same user in one second is counted twice.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "release",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "file": "bug_16.py",
+  "rule": 8,
+  "category": "cleanup removes too much",
+  "description": "Releasing a seat also frees the same user's other seat held in the same second.",
+  "witness": {
+   "new": [
+    3,
+    5
+   ],
+   "ops": [
+    [
+     "hold",
+     "a",
+     1
+    ],
+    [
+     "hold",
+     "a",
+     2
+    ],
+    [
+     "release",
+     "a",
+     1
+    ]
+   ]
+  }
+ }
+]

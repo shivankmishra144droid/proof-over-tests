@@ -50,3 +50,8 @@ From the builder, who has seen round one: both kinds of tests catch clearly fewe
    this, and to prefer stale caches, state left behind, wrong clean-up and missed resets.
 4. **Reviewer advice.** The splitter session asked a stronger reviewer model once, before writing,
    although told not to. Its reply can't be read. That session had no tests or results in view.
+5. **One read outside a folder.** The second seats session read one file outside its folder: the
+   saved output of its own slow command, holding only its own difficulty scores. It was checked by
+   hand and allowed. That session was also cut off by a network drop and resumed.
+6. **Repeats.** In seats, 7 more were refused as the same mistake written twice, with confirm and
+   release swapped. The first of each pair stays.

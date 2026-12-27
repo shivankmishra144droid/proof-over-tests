@@ -1,0 +1,1225 @@
+{
+  "bugs": [
+    {
+      "category": "stale cache",
+      "description": "After simplify, if other people come to hold the same set of balance amounts, the old plan is returned.",
+      "hits": {
+        "small": 7,
+        "wide": 6
+      },
+      "id": "hard-splitter-01",
+      "module": "splitter",
+      "rule": 10,
+      "sha256": "f58a279a3a9b865aa2d71dbe0fdb1220d2b860d39721ea3e4d42303cb96d0ab0",
+      "source": "splitter/j37/bug_01.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              10,
+              [
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "simplify"
+            ],
+            [
+              "settle",
+              "b",
+              "a",
+              10
+            ],
+            [
+              "add",
+              "b",
+              10,
+              [
+                [
+                  "a",
+                  1
+                ]
+              ]
+            ],
+            [
+              "simplify"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "incremental update",
+      "description": "Paying a planned amount to someone other than the planned receiver still drops that payment from the plan.",
+      "hits": {
+        "small": 8,
+        "wide": 1
+      },
+      "id": "hard-splitter-02",
+      "module": "splitter",
+      "rule": 10,
+      "sha256": "4bc8a5f99712b52d8f93297ddbc3bb368f80cf15ab1d48848637560e218528cd",
+      "source": "splitter/j37/bug_02.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              10,
+              [
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "simplify"
+            ],
+            [
+              "settle",
+              "b",
+              "c",
+              10
+            ],
+            [
+              "simplify"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "cached value mutated",
+      "description": "Repeating an expense whose payer is among the sharers reuses a split that was edited in place.",
+      "hits": {
+        "small": 4,
+        "wide": 5
+      },
+      "id": "hard-splitter-03",
+      "module": "splitter",
+      "rule": 2,
+      "sha256": "a3e53b8116c763f8b14aec6cc9c6d9e349fd2448c1d62dd24a8bffb280d81260",
+      "source": "splitter/j37/bug_03.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              10,
+              [
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "add",
+              "a",
+              10,
+              [
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "undo shortcut",
+      "description": "Reversing a settlement after other activity restores an old snapshot and loses that activity.",
+      "hits": {
+        "small": 2,
+        "wide": 4
+      },
+      "id": "hard-splitter-04",
+      "module": "splitter",
+      "rule": 9,
+      "sha256": "b68de08ee37ccc8eff8808b58e6555042b2044cfb4b99148d587bb0201588fc1",
+      "source": "splitter/j37/bug_05.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              5,
+              [
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "settle",
+              "b",
+              "a",
+              5
+            ],
+            [
+              "add",
+              "c",
+              5,
+              [
+                [
+                  "d",
+                  1
+                ]
+              ]
+            ],
+            [
+              "settle",
+              "a",
+              "b",
+              5
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "duplicate guard",
+      "description": "Repeating a settlement right after it cleared the sender is silently ignored.",
+      "hits": {
+        "small": 0,
+        "wide": 0
+      },
+      "id": "hard-splitter-05",
+      "module": "splitter",
+      "rule": 9,
+      "sha256": "91ee2b6ff787a1285fef50fed99a3bffaa37e8d0820aa45d5e5eb217f3a79062",
+      "source": "splitter/j37/bug_06.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              5,
+              [
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "settle",
+              "b",
+              "a",
+              5
+            ],
+            [
+              "settle",
+              "b",
+              "a",
+              5
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "cache key too small",
+      "description": "A second expense with the same payer, amount and people but other weights adding to the same total reuses the first split.",
+      "hits": {
+        "small": 0,
+        "wide": 4
+      },
+      "id": "hard-splitter-06",
+      "module": "splitter",
+      "rule": 5,
+      "sha256": "45093cfc973d6fb14ede582d626b823853aa21a484ddc06368697bda666a5050",
+      "source": "splitter/j37/bug_07.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              12,
+              [
+                [
+                  "b",
+                  2
+                ],
+                [
+                  "c",
+                  2
+                ]
+              ]
+            ],
+            [
+              "add",
+              "a",
+              12,
+              [
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  3
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "fairness tweak",
+      "description": "Two similar expenses in a row give the leftover paisa to different people, so order changes balances.",
+      "hits": {
+        "small": 0,
+        "wide": 0
+      },
+      "id": "hard-splitter-07",
+      "module": "splitter",
+      "rule": 7,
+      "sha256": "93fdecb076fdf161427cc5a9805b38ec287bf1ef94d226b7000be0ec14139e48",
+      "source": "splitter/j37/bug_08.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              3,
+              [
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  1
+                ]
+              ]
+            ],
+            [
+              "add",
+              "a",
+              3,
+              [
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "validation cache",
+      "description": "A bad weight is accepted when the same payer and people were used in an earlier expense.",
+      "hits": {
+        "small": 9,
+        "wide": 0
+      },
+      "id": "hard-splitter-08",
+      "module": "splitter",
+      "rule": 8,
+      "sha256": "ac1b836144d9a3b10ee185f7088f1538b176a2158ada63eca7adfbf395b4f58d",
+      "source": "splitter/j37/bug_09.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              10,
+              [
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "c",
+                  1
+                ]
+              ]
+            ],
+            [
+              "add",
+              "a",
+              10,
+              [
+                [
+                  "b",
+                  3
+                ],
+                [
+                  "c",
+                  -1
+                ]
+              ]
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "over-eager filter",
+      "description": "A new debt identical to an earlier settlement that squared both people is left out of simplify.",
+      "hits": {
+        "small": 1,
+        "wide": 0
+      },
+      "id": "hard-splitter-09",
+      "module": "splitter",
+      "rule": 10,
+      "sha256": "42d2b6caad0d91db3018906ced2ec7b3efcef480f96d7b3b71a054f74d25b631",
+      "source": "splitter/j37/bug_10.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              5,
+              [
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "settle",
+              "b",
+              "a",
+              5
+            ],
+            [
+              "add",
+              "a",
+              5,
+              [
+                [
+                  "b",
+                  1
+                ]
+              ]
+            ],
+            [
+              "simplify"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "stale skip set",
+      "description": "Someone present at an all-square simplify who then only settles is left out of later plans.",
+      "hits": {
+        "small": 4,
+        "wide": 7
+      },
+      "id": "hard-splitter-10",
+      "module": "splitter",
+      "rule": 10,
+      "sha256": "80bfd11a24d3e5a1a5d4f0479c74dc409687ced82243bb796033ab41834aa23a",
+      "source": "splitter/j37/bug_12.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [],
+          "ops": [
+            [
+              "add",
+              "a",
+              5,
+              [
+                [
+                  "a",
+                  1
+                ]
+              ]
+            ],
+            [
+              "simplify"
+            ],
+            [
+              "settle",
+              "a",
+              "c",
+              5
+            ],
+            [
+              "simplify"
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "exact moment",
+      "description": "Right after confirming one seat, a user can confirm another whose hold expired in that very second.",
+      "hits": {
+        "small": 0,
+        "wide": 0
+      },
+      "id": "hard-seats-01",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "ce88461bab3f38a5b90c859f9b8176bd3074c9c0469eee9794c000f1b14716ec",
+      "source": "seats/j39/bug_06.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            2,
+            2
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              1
+            ],
+            [
+              "hold",
+              "a",
+              2
+            ],
+            [
+              "tick",
+              1
+            ],
+            [
+              "confirm",
+              "a",
+              2
+            ],
+            [
+              "confirm",
+              "a",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "leftover state",
+      "description": "release() returns True on a confirmed seat when the user released, re-held, confirmed and released it within one second.",
+      "hits": {
+        "small": 0,
+        "wide": 4
+      },
+      "id": "hard-seats-02",
+      "module": "seats",
+      "rule": 5,
+      "sha256": "df1472a96962b7b5ee4076556b20f3bbdb05128078d9809842c06e03887ae5af",
+      "source": "seats/j39/bug_08.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            1,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "confirm",
+              "a",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "wrong refactor",
+      "description": "Holding your own seat again restarts its timer if you confirmed a different seat in that same second.",
+      "hits": {
+        "small": 1,
+        "wide": 8
+      },
+      "id": "hard-seats-03",
+      "module": "seats",
+      "rule": 7,
+      "sha256": "99aeebafb388f50f71f185edd5143a5f4cf6aaf28ae5242e370c0d95e90488ca",
+      "source": "seats/j39/bug_12.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            2,
+            2
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              1
+            ],
+            [
+              "hold",
+              "a",
+              2
+            ],
+            [
+              "confirm",
+              "a",
+              2
+            ],
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "stale record",
+      "description": "A user who releases a seat, takes it back and waits past the first hold's end cannot confirm it.",
+      "hits": {
+        "small": 0,
+        "wide": 6
+      },
+      "id": "hard-seats-04",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "6630c0183b9cacf517237a1a7d5dd34c4b29407a642618e9405d1be9a0200342",
+      "source": "seats/j40/bug_01.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              1
+            ],
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              4
+            ],
+            [
+              "confirm",
+              "a",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "released ticket not expired",
+      "description": "Confirming a re-taken seat is refused in the exact second when its earlier released hold would have ended.",
+      "hits": {
+        "small": 0,
+        "wide": 6
+      },
+      "id": "hard-seats-05",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "74793b8f6ffa362b40ed5538da25e2c229e1a0db379bf461c5632440391e566f",
+      "source": "seats/j40/bug_03.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              1
+            ],
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              4
+            ],
+            [
+              "confirm",
+              "a",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "refusal cache not cleared",
+      "description": "A user refused a confirm stays refused after that hold is released and they take the seat themselves.",
+      "hits": {
+        "small": 0,
+        "wide": 6
+      },
+      "id": "hard-seats-06",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "9cda5fae2b569bc034d582887c08c2d82b422f2342f98bb8f67814b304660dc8",
+      "source": "seats/j40/bug_05.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "confirm",
+              "b",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "hold",
+              "b",
+              1
+            ],
+            [
+              "confirm",
+              "b",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "lazy expiry queue",
+      "description": "A seat released and re-taken is freed early when the same user takes another seat after the first hold's end.",
+      "hits": {
+        "small": 0,
+        "wide": 8
+      },
+      "id": "hard-seats-07",
+      "module": "seats",
+      "rule": 3,
+      "sha256": "546a2dd378e82b1ffe8b07ffd61ddd3c6df2b878465f4187c40f544644f670c1",
+      "source": "seats/j40/bug_07.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              1
+            ],
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "tick",
+              4
+            ],
+            [
+              "hold",
+              "a",
+              2
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "per-second refusal cache",
+      "description": "A user refused a hold cannot confirm the seat if it is released and they take it in the same second.",
+      "hits": {
+        "small": 0,
+        "wide": 7
+      },
+      "id": "hard-seats-08",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "220aecf9f822d0237b696633fd252c52cf47f1a3ccafa3c9f2dc9e84139831a9",
+      "source": "seats/j40/bug_08.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "hold",
+              "b",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "hold",
+              "b",
+              1
+            ],
+            [
+              "confirm",
+              "b",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "per-second refusal cache",
+      "description": "After a refused confirm, holding the seat again returns False though the user took it in that same second.",
+      "hits": {
+        "small": 0,
+        "wide": 9
+      },
+      "id": "hard-seats-09",
+      "module": "seats",
+      "rule": 7,
+      "sha256": "cb4bb47521d57e2bf7dc33ed8f170477bee62e2b00bb6129dd18148031fbd1fc",
+      "source": "seats/j40/bug_10.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "confirm",
+              "b",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "hold",
+              "b",
+              1
+            ],
+            [
+              "hold",
+              "b",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    },
+    {
+      "category": "per-second refusal cache",
+      "description": "After a refused release, the user cannot confirm the seat though they took it in that same second.",
+      "hits": {
+        "small": 0,
+        "wide": 5
+      },
+      "id": "hard-seats-10",
+      "module": "seats",
+      "rule": 4,
+      "sha256": "889673c9095f07f2a382ec22ce1ee6c1f7b4bcc722c209efa3b24941aa12d685",
+      "source": "seats/j40/bug_11.py",
+      "tries": 10000,
+      "witness": {
+        "calls": {
+          "new": [
+            3,
+            5
+          ],
+          "ops": [
+            [
+              "hold",
+              "a",
+              1
+            ],
+            [
+              "release",
+              "b",
+              1
+            ],
+            [
+              "release",
+              "a",
+              1
+            ],
+            [
+              "hold",
+              "b",
+              1
+            ],
+            [
+              "confirm",
+              "b",
+              1
+            ]
+          ],
+          "watch": false
+        },
+        "hangs": false
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "file": "splitter/j37/bug_04.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "splitter/j37/bug_11.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "splitter/j37/bug_13.py",
+      "reason": "too easy: random use hit it {'small': 190, 'wide': 234} times in 10000 each"
+    },
+    {
+      "file": "splitter/j37/bug_14.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "splitter/j37/bug_15.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "splitter/j37/bug_16.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "refunds/j38/bug_01.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_02.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_03.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_04.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_05.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_06.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_07.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_08.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_09.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_10.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_11.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_12.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_13.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_14.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_15.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "refunds/j38/bug_16.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_01.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_02.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_03.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_04.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_05.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_07.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_09.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_10.py",
+      "reason": "the same mistake as j39/bug_06.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j39/bug_11.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_13.py",
+      "reason": "the same mistake as j39/bug_12.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j39/bug_14.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_15.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j39/bug_16.py",
+      "reason": "has a condition whose only effect is to make the bug rarer"
+    },
+    {
+      "file": "seats/j40/bug_02.py",
+      "reason": "the same mistake as j40/bug_01.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j40/bug_04.py",
+      "reason": "the same mistake as j40/bug_03.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j40/bug_06.py",
+      "reason": "the same mistake as j40/bug_05.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j40/bug_09.py",
+      "reason": "the same mistake as j40/bug_08.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j40/bug_12.py",
+      "reason": "the same mistake as j40/bug_11.py, with confirm and release swapped"
+    },
+    {
+      "file": "seats/j40/bug_13.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "seats/j40/bug_14.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "seats/j40/bug_15.py",
+      "reason": "not needed: ten earlier ones are valid"
+    },
+    {
+      "file": "seats/j40/bug_16.py",
+      "reason": "too easy: random use hit it {'small': 89, 'wide': 490} times in 10000 each"
+    }
+  ]
+}

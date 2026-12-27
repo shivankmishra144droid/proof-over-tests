@@ -22,10 +22,17 @@
   "seats/j39/bug_05.py": "has a condition whose only effect is to make the bug rarer",
   "seats/j39/bug_07.py": "has a condition whose only effect is to make the bug rarer",
   "seats/j39/bug_09.py": "has a condition whose only effect is to make the bug rarer",
+  "seats/j39/bug_10.py": "the same mistake as j39/bug_06.py, with confirm and release swapped",
   "seats/j39/bug_11.py": "has a condition whose only effect is to make the bug rarer",
+  "seats/j39/bug_13.py": "the same mistake as j39/bug_12.py, with confirm and release swapped",
   "seats/j39/bug_14.py": "has a condition whose only effect is to make the bug rarer",
   "seats/j39/bug_15.py": "has a condition whose only effect is to make the bug rarer",
   "seats/j39/bug_16.py": "has a condition whose only effect is to make the bug rarer",
+  "seats/j40/bug_02.py": "the same mistake as j40/bug_01.py, with confirm and release swapped",
+  "seats/j40/bug_04.py": "the same mistake as j40/bug_03.py, with confirm and release swapped",
+  "seats/j40/bug_06.py": "the same mistake as j40/bug_05.py, with confirm and release swapped",
+  "seats/j40/bug_09.py": "the same mistake as j40/bug_08.py, with confirm and release swapped",
+  "seats/j40/bug_12.py": "the same mistake as j40/bug_11.py, with confirm and release swapped",
   "splitter/j37/bug_04.py": "has a condition whose only effect is to make the bug rarer",
   "splitter/j37/bug_11.py": "has a condition whose only effect is to make the bug rarer"
 }

@@ -77,9 +77,11 @@ def prepare(root: Path, names: dict[str, str], top_up: bool = False) -> None:
     generate.write_json(root / ".work/jobs2.json", jobs)
 
 
-def ingest(root: Path, job: str, transcript: Path) -> list[str]:
+def ingest(root: Path, job: str, transcript: Path, cleared: tuple[str, ...] = ()) -> list[str]:
+    """Copy a session's candidates in. ``cleared`` names exact reads a person has looked at."""
     record = generate.read_json(root / ".work/jobs2.json", {})[job]
     problems = generate.isolation_violations(transcript, record["folder"])
+    problems = [p for p in problems if not p.endswith(cleared)] if cleared else problems
     if problems:
         return problems
     folder, out = Path(record["folder"]), root / "round2/candidates" / record["module"] / job
